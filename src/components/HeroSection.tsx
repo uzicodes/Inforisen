@@ -1,0 +1,493 @@
+"use client";
+
+import React, { useState } from "react";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Lock,
+  ArrowUpRight,
+  User,
+  KeyRound,
+  Users,
+  Headphones,
+  Layers,
+  ClipboardCheck,
+  Package,
+  Ticket,
+  Sparkles,
+} from "lucide-react";
+
+const SOCIAL_ICONS = [
+  { name: "Facebook", src: "/hero/facebook.svg", width: 80, height: 80 },
+  { name: "Instagram", src: "/hero/instagram.svg", width: 80, height: 80 },
+  { name: "LinkedIn", src: "/hero/linkedin.svg", width: 80, height: 80 },
+  { name: "Spotify", src: "/hero/spotify.svg", width: 81, height: 80 },
+  { name: "X", src: "/hero/x.svg", width: 79, height: 80 },
+  { name: "TikTok", src: "/hero/tiktok.svg", width: 79, height: 80 },
+];
+
+const STATS_ROW_1 = [
+  { label: "Active Users", value: "25,400+", icon: Users, flipped: false },
+  { label: "24/7 Support", value: "99.8%", icon: Headphones, flipped: true },
+  { label: "Services", value: "4,562+", icon: Layers, flipped: false },
+  { label: "Orders", value: "2.4M+", icon: ClipboardCheck, flipped: true },
+];
+
+const STATS_ROW_2 = [
+  { label: "Starting Price", value: "$0.01/1K", icon: Package, flipped: false },
+  { label: "Tickets", value: "18,900+", icon: Ticket, flipped: true },
+];
+
+export default function HeroSection() {
+  const [showSignInForm, setShowSignInForm] = useState(false);
+
+  return (
+    <div id="home" className="relative w-full bg-[#231F20] overflow-hidden">
+      {/* =========================================================
+          1. HERO SECTION (960px desktop height)
+         ========================================================= */}
+      <section className="relative w-full min-h-[960px] pt-[120px] lg:pt-[96px] pb-16 flex items-center justify-center isolate">
+        {/* Background Layer (bg) */}
+        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          {/* Base Primary Black */}
+          <div className="absolute inset-0 bg-[#231F20]" />
+
+          {/* Warm Radial Ambient Glow (Vector) */}
+          <div
+            className="absolute w-[1260px] h-[1231px] left-1/2 -translate-x-1/2 top-[200px] opacity-50 blur-3xl"
+            style={{
+              background:
+                "radial-gradient(89.3% 91.42% at 25.16% 20.08%, #FFCA61 0%, #FFC55F 19.43%, #FFB558 43.58%, #FF9C4D 70.23%, #FF793E 98.51%, #FF773D 100%)",
+            }}
+          />
+
+          {/* Glowing Orange Arch Ring (Ellipse 1113) */}
+          <div
+            className="absolute w-[900px] h-[900px] lg:w-[1440px] lg:h-[1440px] rounded-full left-1/2 -translate-x-1/2 top-[160px] lg:top-[127px] opacity-60"
+            style={{
+              background:
+                "linear-gradient(180deg, #231F20 0%, rgba(35, 31, 32, 0) 40%)",
+              boxShadow: "0px 0px 80px 16px #FF8A3D",
+            }}
+          />
+
+          {/* 9 Frosted Vertical Glass Pillars (Rectangles 34624819..34624834) */}
+          <div className="hidden md:flex justify-between max-w-[1404px] mx-auto h-full px-4">
+            {Array.from({ length: 9 }).map((_, idx) => (
+              <div
+                key={idx}
+                className="w-[84px] h-full opacity-65 backdrop-blur-[5px]"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(102, 102, 102, 0.02) 100%)",
+                }}
+              />
+            ))}
+          </div>
+
+          {/* Bottom Fade Gradient (Gradient 6) */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(35, 31, 32, 0) 43.65%, #231F20 90.47%)",
+            }}
+          />
+        </div>
+
+        {/* Hero Foreground Container (max-w-1400px) */}
+        <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 sm:px-8 xl:px-0 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-4">
+          {/* Left Column: Hero Content (654px) */}
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: "easeOut" }}
+            className="w-full lg:w-[654px] flex flex-col items-start gap-[36px] lg:gap-[48px]"
+          >
+            {/* Title + Subtext */}
+            <div className="flex flex-col items-start gap-[16px]">
+              {/* Pill Tag */}
+              <div className="inline-flex items-center px-[16px] py-[6px] rounded-[8px] bg-[#231F20] border border-[#8F542E]">
+                <span className="font-sans font-semibold text-[12px] leading-[16px] tracking-[0.15em] text-[#FF8A3D] uppercase">
+                  World&apos;s #1 SMM PANEL
+                </span>
+              </div>
+
+              {/* Hero Display Headline (Poetsen One 48px) */}
+              <h1 className="font-display font-normal text-[36px] sm:text-[44px] lg:text-[48px] leading-[120%] text-[#F7F2F2]">
+                World&apos;s Best and Cheapest SMM Panel Services Provider
+              </h1>
+
+              {/* Subtext */}
+              <div className="flex flex-col gap-[8px] max-w-[577px]">
+                <p className="font-sans font-medium text-[15px] sm:text-[16px] leading-[160%] text-[#D2D2D2]">
+                  4,562+ services across 12 platforms. 2.4M+ orders delivered.
+                  Starting at $0.01/1K. Orders begin in 1 minute.
+                </p>
+                <p className="font-sans font-medium text-[15px] sm:text-[16px] leading-[160%] text-[#D2D2D2]">
+                  Special Offer: Deposit $100 and get a{" "}
+                  <span className="text-[#FF8A3D] font-semibold">5% Bonus</span>{" "}
+                  instantly.
+                </p>
+              </div>
+            </div>
+
+            {/* Interactive CTA Buttons OR Expandable Inline Sign-In Form from Figma */}
+            <div className="w-full">
+              <div className="flex flex-wrap items-center gap-[12px]">
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  type="button"
+                  onClick={() => setShowSignInForm((prev) => !prev)}
+                  className="btn-orange-glow h-[56px] px-[24px] min-w-[206px] rounded-[12px] flex items-center justify-center gap-[8px] cursor-pointer"
+                >
+                  <Lock className="w-4 h-4 text-[#F7F2F2] stroke-[1.75]" />
+                  <span className="font-sans font-semibold text-[16px] leading-[150%] text-[#F7F2F2]">
+                    {showSignInForm ? "Close Sign In" : "Sign In"}
+                  </span>
+                </motion.button>
+
+                <motion.a
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  href="#signup"
+                  className="h-[56px] px-[24px] min-w-[200px] rounded-[12px] bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#8F542E] flex items-center justify-center transition-colors"
+                >
+                  <span className="font-sans font-semibold text-[16px] leading-[150%] text-[#F7F2F2]">
+                    Create An Account
+                  </span>
+                </motion.a>
+              </div>
+
+              {/* Hidden Figma Sign-In Drawer (Reveals smoothly on click) */}
+              <AnimatePresence>
+                {showSignInForm && (
+                  <motion.form
+                    initial={{ opacity: 0, height: 0, marginTop: 0 }}
+                    animate={{ opacity: 1, height: "auto", marginTop: 20 }}
+                    exit={{ opacity: 0, height: 0, marginTop: 0 }}
+                    onSubmit={(e) => e.preventDefault()}
+                    className="overflow-hidden max-w-[572px]"
+                  >
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px]">
+                      <label className="h-[56px] px-[20px] rounded-[12px] bg-[#231F20] border border-[#8F542E] flex items-center gap-[10px] focus-within:border-[#FF8A3D]">
+                        <User className="w-5 h-5 text-[#FF8A3D] shrink-0" />
+                        <input
+                          type="text"
+                          placeholder="Username"
+                          className="w-full bg-transparent text-[16px] text-[#F7F2F2] placeholder-[#D2D2D2]/70 focus:outline-none"
+                        />
+                      </label>
+
+                      <label className="h-[56px] px-[20px] rounded-[12px] bg-[#231F20] border border-[#8F542E] flex items-center gap-[10px] focus-within:border-[#FF8A3D]">
+                        <KeyRound className="w-5 h-5 text-[#FF8A3D] shrink-0" />
+                        <input
+                          type="password"
+                          placeholder="Password"
+                          className="w-full bg-transparent text-[16px] text-[#F7F2F2] placeholder-[#D2D2D2]/70 focus:outline-none"
+                        />
+                      </label>
+
+                      <button
+                        type="button"
+                        className="h-[56px] px-[20px] rounded-[12px] bg-[#231F20] border border-[#8F542E] hover:border-[#FF8A3D] flex items-center justify-center gap-[12px] transition-colors cursor-pointer"
+                      >
+                        <span className="w-6 h-6 rounded-full bg-white text-[#231F20] font-bold text-sm flex items-center justify-center">
+                          G
+                        </span>
+                        <span className="font-sans font-medium text-[15px] text-[#D2D2D2]">
+                          Sign in with Google
+                        </span>
+                      </button>
+
+                      <button
+                        type="submit"
+                        className="btn-orange-glow h-[56px] px-[24px] rounded-[12px] font-sans font-semibold text-[16px] text-[#F7F2F2] cursor-pointer"
+                      >
+                        Login Now
+                      </button>
+                    </div>
+
+                    <div className="mt-3 flex items-center justify-between text-[14px]">
+                      <p className="text-[#D2D2D2]">
+                        Don&apos;t have an account?{" "}
+                        <a
+                          href="#signup"
+                          className="font-bold text-[#FF8A3D] underline"
+                        >
+                          Sign up
+                        </a>
+                      </p>
+                      <a
+                        href="#forgot"
+                        className="font-medium text-[#FF8A3D] underline"
+                      >
+                        Forgot password?
+                      </a>
+                    </div>
+                  </motion.form>
+                )}
+              </AnimatePresence>
+            </div>
+          </motion.div>
+
+          {/* Right Column: Hero Visual Composition (730px x 754px) */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.75, delay: 0.15, ease: "easeOut" }}
+            className="relative w-full max-w-[730px] h-[520px] sm:h-[660px] lg:h-[754px] max-h-[754px] flex items-center justify-center"
+          >
+            {/* Glowing Orange Sphere Backdrop (Ellipse 2: 511x511px) */}
+            <div
+              className="absolute w-[300px] h-[300px] sm:w-[440px] sm:h-[440px] lg:w-[511px] lg:h-[511px] rounded-full top-[110px] lg:top-[197px]"
+              style={{
+                background:
+                  "linear-gradient(140.14deg, #EF4B07 15.05%, #C63508 114.99%)",
+                boxShadow: "0px 0px 79px rgba(229, 74, 20, 0.8)",
+              }}
+            />
+
+            {/* 3D Bar Graph Layer (Right behind character) */}
+            <motion.div
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute right-0 sm:right-4 top-[140px] sm:top-[160px] lg:top-[200px] w-[220px] sm:w-[340px] lg:w-[438px] z-10 pointer-events-none"
+            >
+              <Image
+                src="/hero/bar_graph.svg"
+                alt="Growth analytics"
+                width={438}
+                height={503}
+                preload
+                unoptimized
+                className="w-full h-auto object-contain"
+              />
+            </motion.div>
+
+            {/* Floating Tilted Whiteboard Card (Left) */}
+            <motion.div
+              animate={{ y: [0, 8, 0], rotate: [0, 2.38, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute left-0 sm:left-2 top-[250px] sm:top-[270px] lg:top-[380px] w-[160px] sm:w-[240px] lg:w-[324px] z-20 pointer-events-none"
+            >
+              <Image
+                src="/hero/white_board.svg"
+                alt="Campaign board"
+                width={324}
+                height={249}
+                preload
+                unoptimized
+                className="w-full h-auto object-contain"
+              />
+            </motion.div>
+
+            {/* Main Character Cutout */}
+            <div className="relative z-10 w-[300px] sm:w-[420px] lg:w-[510px] -mt-6 pointer-events-none flex items-center justify-center">
+              <Image
+                src="/hero/character.svg"
+                alt="Inforisen SMM Creator"
+                width={510}
+                height={601}
+                preload
+                unoptimized
+                className="w-full h-auto object-contain"
+              />
+            </div>
+
+            {/* Floating Inforisen Glass Pill (smmfollowom / Frame 1) */}
+            <div className="absolute bottom-[105px] sm:bottom-[115px] z-20">
+              <div className="absolute inset-0 bg-[#FF8A3D] opacity-25 blur-[12px] rounded-[20px]" />
+              <div className="relative px-[28px] py-[14px] sm:py-[18px] rounded-[20px] bg-[#231F20]/70 backdrop-blur-md border border-white/10 flex items-center justify-center">
+                <span className="font-logo font-bold text-[22px] sm:text-[28px] leading-none tracking-[0.02em] text-[#F7F2F2]">
+                  Inforisen
+                </span>
+              </div>
+            </div>
+
+            {/* Bottom Glass Dock with 6 Social Icons (Rectangle 1: 542x128px) */}
+            <div className="absolute bottom-0 z-30 w-full max-w-[542px] h-[96px] sm:h-[128px] rounded-[20px] bg-white/[0.04] backdrop-blur-md border border-white/[0.08] px-4 sm:px-7 flex items-center justify-between gap-2 shadow-2xl">
+              {SOCIAL_ICONS.map((social) => (
+                <motion.div
+                  key={social.name}
+                  whileHover={{ y: -6, scale: 1.08 }}
+                  transition={{ type: "spring", stiffness: 350, damping: 20 }}
+                  className="relative w-[46px] h-[46px] sm:w-[72px] sm:h-[72px] rounded-2xl flex items-center justify-center cursor-pointer"
+                  title={social.name}
+                >
+                  <Image
+                    src={social.src}
+                    alt={social.name}
+                    width={social.width}
+                    height={social.height}
+                    preload
+                    unoptimized
+                    className="w-full h-full object-contain drop-shadow-lg"
+                  />
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          2. #1 GLOBAL GROWTH PLATFORM™ BAND
+         ========================================================= */}
+      <section className="relative w-full py-16 lg:py-[80px] isolate">
+        {/* Decorative Scattered Sparkles (star layer) */}
+        <div className="pointer-events-none absolute inset-0 max-w-[1667px] mx-auto opacity-50 overflow-hidden">
+          <Sparkles className="absolute left-[14%] top-[28%] w-4 h-4 text-[#FF8A3D]" />
+          <Sparkles className="absolute left-[7%] bottom-[12%] w-5 h-5 text-[#FF8A3D]" />
+          <Sparkles className="absolute left-[29%] bottom-[16%] w-12 h-12 text-[#FF8A3D]" />
+          <Sparkles className="absolute left-[44%] top-[55%] w-7 h-7 text-[#FF8A3D]" />
+          <Sparkles className="absolute right-[32%] bottom-[22%] w-7 h-7 text-[#FF8A3D]" />
+          <Sparkles className="absolute right-[15%] top-[50%] w-4 h-4 text-[#FF8A3D]" />
+        </div>
+
+        <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 sm:px-8 xl:px-0 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10 lg:gap-16">
+          {/* Left Column (585px) */}
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6 }}
+            className="w-full lg:max-w-[585px] flex flex-col items-start gap-[16px]"
+          >
+            <div className="inline-flex items-center px-[16px] py-[6px] rounded-[8px] bg-[#231F20] border border-[#8F542E]">
+              <span className="font-sans font-semibold text-[12px] leading-[16px] tracking-[0.15em] text-[#FF8A3D]">
+                Global Leader in SMM
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-[8px]">
+              <h2 className="font-mono font-semibold text-[28px] sm:text-[36px] leading-[133%] tracking-[-0.04em] text-[#FF8A3D]">
+                #1 Global Growth Platform™
+              </h2>
+              <p className="font-mono font-medium text-[24px] sm:text-[32px] leading-[140%] tracking-[-0.04em] text-[#F7F2F2]">
+                Join us today, and let&apos;s take your social media expertise to
+                the next level!
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Right Column (584px) */}
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6 }}
+            className="w-full lg:max-w-[584px] flex flex-col items-start gap-[24px]"
+          >
+            <p className="font-sans font-medium text-[16px] leading-[150%] text-[#D2D2D2]">
+              We started as a wholesale SMM panel built for resellers. We grew
+              into a platform trusted by creators, agencies, and brands across
+              20+ countries, with one dashboard, fast delivery, and pricing
+              that actually leaves room for profit.
+            </p>
+
+            <motion.a
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+              href="#contact"
+              className="btn-orange-glow h-[56px] px-[28px] rounded-[12px] inline-flex items-center justify-center gap-[8px]"
+            >
+              <span className="font-sans font-semibold text-[16px] leading-[150%] text-[#F7F2F2]">
+                Get In Touch
+              </span>
+              <ArrowUpRight className="w-4 h-4 text-[#F7F2F2] stroke-[2]" />
+            </motion.a>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          3. COUNTER STATS SECTION (4 + 2 Staggered Cards)
+         ========================================================= */}
+      <section className="relative w-full pt-8 pb-20 lg:pb-[60px] isolate">
+        {/* Left & Right Ambient Orange Side Glows (Star 2 & Star 3) */}
+        <div className="pointer-events-none absolute -left-[320px] top-0 w-[672px] h-[672px] rounded-full bg-[#FF8A3D] opacity-35 blur-[90px]" />
+        <div className="pointer-events-none absolute -right-[320px] top-0 w-[672px] h-[672px] rounded-full bg-[#FF8A3D] opacity-35 blur-[90px]" />
+
+        <div className="relative z-10 w-full max-w-[1401px] mx-auto px-5 sm:px-8 xl:px-0 flex flex-col items-center gap-[60px]">
+          {/* Cards Container */}
+          <div className="w-full flex flex-col items-center gap-[31px]">
+            {/* Row 1: 4 Cards */}
+            <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[31px]">
+              {STATS_ROW_1.map((stat, idx) => {
+                const Icon = stat.icon;
+                return (
+                  <motion.div
+                    key={stat.label}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.5, delay: idx * 0.08 }}
+                    whileHover={{ y: -6 }}
+                    className={`${
+                      stat.flipped
+                        ? "stat-card-surface-flipped"
+                        : "stat-card-surface"
+                    } h-[186px] rounded-[12px] flex flex-col items-center justify-center p-6 text-center transition-transform`}
+                  >
+                    <Icon className="w-[46px] h-[46px] text-[#FF8A3D] mb-[18px] stroke-[1.75]" />
+                    <span className="font-sans font-medium text-[14px] leading-[18px] text-[#D2D2D2] capitalize mb-[4px]">
+                      {stat.label}
+                    </span>
+                    <span className="font-sans font-semibold text-[28px] leading-[36px] text-[#FF8A3D]">
+                      {stat.value}
+                    </span>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            {/* Row 2: 2 Centered Cards (685px total width on desktop) */}
+            <div className="w-full max-w-[685px] grid grid-cols-1 sm:grid-cols-2 gap-[31px]">
+              {STATS_ROW_2.map((stat, idx) => {
+                const Icon = stat.icon;
+                return (
+                  <motion.div
+                    key={stat.label}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.5, delay: 0.3 + idx * 0.08 }}
+                    whileHover={{ y: -6 }}
+                    className={`${
+                      stat.flipped
+                        ? "stat-card-surface-flipped"
+                        : "stat-card-surface"
+                    } h-[186px] rounded-[12px] flex flex-col items-center justify-center p-6 text-center transition-transform`}
+                  >
+                    <Icon className="w-[46px] h-[46px] text-[#FF8A3D] mb-[18px] stroke-[1.75]" />
+                    <span className="font-sans font-medium text-[14px] leading-[18px] text-[#D2D2D2] capitalize mb-[4px]">
+                      {stat.label}
+                    </span>
+                    <span className="font-sans font-semibold text-[28px] leading-[36px] text-[#FF8A3D]">
+                      {stat.value}
+                    </span>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Bottom CTA Button (280px x 56px) */}
+          <motion.a
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.98 }}
+            href="#services"
+            className="btn-orange-glow w-full max-w-[280px] h-[56px] px-[24px] rounded-[12px] inline-flex items-center justify-center gap-[8px]"
+          >
+            <span className="font-sans font-semibold text-[16px] leading-[150%] text-[#F7F2F2]">
+              Starting Prices
+            </span>
+            <ArrowUpRight className="w-4 h-4 text-[#F7F2F2] stroke-[2]" />
+          </motion.a>
+        </div>
+      </section>
+    </div>
+  );
+}

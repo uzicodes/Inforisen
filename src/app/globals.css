@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-poetsen), cursive, sans-serif;
+  --font-logo: var(--font-inter), sans-serif;
+
+  --color-primary-black: #231F20;
+  --color-primary-orange: #FF8A3D;
+  --color-orange-deep: #FE6511;
+  --color-border-bronze: #8F542E;
+  --color-dark-white: #F7F2F2;
+  --color-dark-body: #D2D2D2;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Exact Figma Primary Orange Button with Inner Glow & Drop Shadow */
+.btn-orange-glow {
+  background: linear-gradient(180deg, #FF8A3D 0%, #FE6511 100%);
+  box-shadow:
+    0px 24.72px 32.26px rgba(255, 138, 61, 0.2),
+    0px 4px 4px rgba(255, 138, 61, 0.16),
+    inset 0px 1px 16px 2px #FFEDDB,
+    inset 0px 1px 4px 2px #FFEDDB;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.btn-orange-glow:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0px 28px 38px rgba(255, 138, 61, 0.32),
+    0px 6px 12px rgba(255, 138, 61, 0.25),
+    inset 0px 1px 18px 2px #FFEDDB,
+    inset 0px 1px 4px 2px #FFEDDB;
+}
+
+/* Exact Figma Counter Stat Card Multi-Ring Border & Gradient */
+.stat-card-surface {
+  background: linear-gradient(112.95deg, #231F20 18.8%, #1C1717 73.04%, #FF7700 125.63%);
+  box-shadow:
+    0px 0px 0px 1px rgba(143, 84, 46, 0.4),
+    0px 0px 0px 3px #231F20,
+    0px 0px 0px 4px rgba(143, 84, 46, 0.8);
+}
+
+.stat-card-surface-flipped {
+  background: linear-gradient(247.05deg, #231F20 18.8%, #1C1717 73.04%, #FF7700 125.63%);
+  box-shadow:
+    0px 0px 0px 1px rgba(143, 84, 46, 0.4),
+    0px 0px 0px 3px #231F20,
+    0px 0px 0px 4px rgba(143, 84, 46, 0.8);
 }
