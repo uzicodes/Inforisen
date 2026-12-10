@@ -3,6 +3,7 @@ import HeroSection from "@/components/HeroSection";
 import SmmServicesSection from "@/components/SmmServicesSection";
 import HowToUseSmmPanelSection from "@/components/HowToUseSmmPanelSection";
 import PaymentMethodsSection from "@/components/PaymentMethodsSection";
+import KeyFeaturesSection from "@/components/KeyFeaturesSection";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <SmmServicesSection />
       <HowToUseSmmPanelSection />
       <PaymentMethodsSection />
+      <KeyFeaturesSection />
     </main>
   );
 }
