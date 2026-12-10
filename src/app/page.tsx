@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import SmmServicesSection from "@/components/SmmServicesSection";
+import HowToUseSmmPanelSection from "@/components/HowToUseSmmPanelSection";
 
 export default function Home() {
   return (
@@ -8,6 +9,7 @@ export default function Home() {
       <Navbar />
       <HeroSection />
       <SmmServicesSection />
+      <HowToUseSmmPanelSection />
     </main>
   );
 }
