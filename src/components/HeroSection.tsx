@@ -52,14 +52,18 @@ export default function HeroSection() {
           {/* Base Primary Black */}
           <div className="absolute inset-0 bg-[#231F20]" />
 
-          {/* Warm Radial Ambient Glow (Vector) */}
-          <div
-            className="absolute w-[1260px] h-[1231px] left-1/2 -translate-x-1/2 top-[200px] opacity-50 blur-3xl"
-            style={{
-              background:
-                "radial-gradient(89.3% 91.42% at 25.16% 20.08%, #FFCA61 0%, #FFC55F 19.43%, #FFB558 43.58%, #FF9C4D 70.23%, #FF793E 98.51%, #FF773D 100%)",
-            }}
-          />
+          {/* Dotted Globe Vector (public/hero/globe.svg: 1260x753) */}
+          <div className="absolute left-1/2 -translate-x-[calc(50%+5px)] top-[207px] w-[900px] sm:w-[1100px] lg:w-[1260px] max-w-none pointer-events-none">
+            <Image
+              src="/hero/globe.svg"
+              alt=""
+              width={1260}
+              height={753}
+              preload
+              unoptimized
+              className="w-full h-auto"
+            />
+          </div>
 
           {/* Glowing Orange Arch Ring (Ellipse 1113) */}
           <div
@@ -239,9 +243,9 @@ export default function HeroSection() {
             transition={{ duration: 0.75, delay: 0.15, ease: "easeOut" }}
             className="relative w-full max-w-[730px] h-[520px] sm:h-[660px] lg:h-[754px] max-h-[754px] flex items-center justify-center"
           >
-            {/* Glowing Orange Sphere Backdrop (Ellipse 2: 511x511px) */}
+            {/* Glowing Orange Sphere Backdrop (Ellipse 2: 511x511px at left:167px, top:200px) */}
             <div
-              className="absolute w-[300px] h-[300px] sm:w-[440px] sm:h-[440px] lg:w-[511px] lg:h-[511px] rounded-full top-[110px] lg:top-[197px]"
+              className="absolute w-[300px] h-[300px] sm:w-[440px] sm:h-[440px] lg:w-[511px] lg:h-[511px] rounded-full top-[110px] lg:top-[200px] lg:left-[167px] z-0"
               style={{
                 background:
                   "linear-gradient(140.14deg, #EF4B07 15.05%, #C63508 114.99%)",
@@ -249,28 +253,11 @@ export default function HeroSection() {
               }}
             />
 
-            {/* 3D Bar Graph Layer (Right behind character) */}
-            <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute right-0 sm:right-4 top-[140px] sm:top-[160px] lg:top-[200px] w-[220px] sm:w-[340px] lg:w-[438px] z-10 pointer-events-none"
-            >
-              <Image
-                src="/hero/bar_graph.svg"
-                alt="Growth analytics"
-                width={438}
-                height={503}
-                preload
-                unoptimized
-                className="w-full h-auto object-contain"
-              />
-            </motion.div>
-
-            {/* Floating Tilted Whiteboard Card (Left) */}
+            {/* Floating Tilted Whiteboard Card (Behind left of character: z-10) */}
             <motion.div
               animate={{ y: [0, 8, 0], rotate: [0, 2.38, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute left-0 sm:left-2 top-[250px] sm:top-[270px] lg:top-[380px] w-[160px] sm:w-[240px] lg:w-[324px] z-20 pointer-events-none"
+              className="absolute left-0 top-[265px] sm:top-[320px] lg:left-0 lg:top-[399px] w-[165px] sm:w-[240px] lg:w-[324px] z-10 pointer-events-none"
             >
               <Image
                 src="/hero/white_board.svg"
@@ -283,8 +270,8 @@ export default function HeroSection() {
               />
             </motion.div>
 
-            {/* Main Character Cutout */}
-            <div className="relative z-10 w-[300px] sm:w-[420px] lg:w-[510px] -mt-6 pointer-events-none flex items-center justify-center">
+            {/* Main Character Cutout (In front of whiteboard: z-20) */}
+            <div className="relative lg:absolute lg:left-[182px] lg:top-0 z-20 w-[300px] sm:w-[420px] lg:w-[510px] -mt-6 lg:mt-0 pointer-events-none flex items-center justify-center">
               <Image
                 src="/hero/character.svg"
                 alt="Inforisen SMM Creator"
@@ -296,10 +283,27 @@ export default function HeroSection() {
               />
             </div>
 
+            {/* 3D Bar Graph Layer (Over character on right hand: z-30) */}
+            <motion.div
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute right-0 sm:right-4 lg:right-auto lg:left-[292px] top-[155px] sm:top-[185px] lg:top-[211px] w-[225px] sm:w-[340px] lg:w-[438px] z-30 pointer-events-none"
+            >
+              <Image
+                src="/hero/bar_graph.svg"
+                alt="Growth analytics"
+                width={438}
+                height={503}
+                preload
+                unoptimized
+                className="w-full h-auto object-contain"
+              />
+            </motion.div>
+
             {/* Floating Inforisen Glass Pill (smmfollowom / Frame 1) */}
-            <div className="absolute bottom-[105px] sm:bottom-[115px] z-20">
-              <div className="absolute inset-0 bg-[#FF8A3D] opacity-25 blur-[12px] rounded-[20px]" />
-              <div className="relative px-[28px] py-[14px] sm:py-[18px] rounded-[20px] bg-[#231F20]/70 backdrop-blur-md border border-white/10 flex items-center justify-center">
+            <div className="absolute bottom-[105px] sm:bottom-[115px] lg:bottom-auto lg:left-[274px] lg:top-[578px] lg:w-[319px] z-40">
+              <div className="absolute inset-0 bg-[#FF8A3D] opacity-20 blur-[10px] rounded-[20px]" />
+              <div className="relative px-[28px] py-[14px] sm:py-[20px] rounded-[20px] bg-white/[0.04] backdrop-blur-md border border-white/[0.08] flex items-center justify-center">
                 <span className="font-logo font-bold text-[22px] sm:text-[28px] leading-none tracking-[0.02em] text-[#F7F2F2]">
                   Inforisen
                 </span>
@@ -307,7 +311,7 @@ export default function HeroSection() {
             </div>
 
             {/* Bottom Glass Dock with 6 Social Icons (Rectangle 1: 542x128px) */}
-            <div className="absolute bottom-0 z-30 w-full max-w-[542px] h-[96px] sm:h-[128px] rounded-[20px] bg-white/[0.04] backdrop-blur-md border border-white/[0.08] px-4 sm:px-7 flex items-center justify-between gap-2 shadow-2xl">
+            <div className="absolute bottom-0 lg:bottom-auto lg:left-[152px] lg:top-[626px] z-40 w-full max-w-[542px] h-[96px] sm:h-[128px] rounded-[20px] bg-white/[0.04] backdrop-blur-md border border-white/[0.08] px-4 sm:px-7 flex items-center justify-between gap-2 shadow-2xl">
               {SOCIAL_ICONS.map((social) => (
                 <motion.div
                   key={social.name}
@@ -335,7 +339,7 @@ export default function HeroSection() {
       {/* =========================================================
           2. #1 GLOBAL GROWTH PLATFORM™ BAND
          ========================================================= */}
-      <section className="relative w-full py-16 lg:py-[80px] isolate">
+      <section className="relative w-full min-h-[395px] py-16 lg:py-[80px] flex items-center justify-center bg-[#000000] isolate">
         {/* Decorative Scattered Sparkles (star layer) */}
         <div className="pointer-events-none absolute inset-0 max-w-[1667px] mx-auto opacity-50 overflow-hidden">
           <Sparkles className="absolute left-[14%] top-[28%] w-4 h-4 text-[#FF8A3D]" />
@@ -346,7 +350,7 @@ export default function HeroSection() {
           <Sparkles className="absolute right-[15%] top-[50%] w-4 h-4 text-[#FF8A3D]" />
         </div>
 
-        <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 sm:px-8 xl:px-0 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10 lg:gap-16">
+        <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 sm:px-8 2xl:px-0 flex flex-col lg:flex-row items-start lg:items-center justify-center lg:justify-between gap-10 lg:gap-16 xl:gap-[231px]">
           {/* Left Column (585px) */}
           <motion.div
             initial={{ opacity: 0, x: -24 }}
@@ -405,10 +409,46 @@ export default function HeroSection() {
       {/* =========================================================
           3. COUNTER STATS SECTION (4 + 2 Staggered Cards)
          ========================================================= */}
-      <section className="relative w-full pt-8 pb-20 lg:pb-[60px] isolate">
-        {/* Left & Right Ambient Orange Side Glows (Star 2 & Star 3) */}
-        <div className="pointer-events-none absolute -left-[320px] top-0 w-[672px] h-[672px] rounded-full bg-[#FF8A3D] opacity-35 blur-[90px]" />
-        <div className="pointer-events-none absolute -right-[320px] top-0 w-[672px] h-[672px] rounded-full bg-[#FF8A3D] opacity-35 blur-[90px]" />
+      <section className="relative w-full pt-8 pb-20 lg:pb-[60px] bg-[#000000] isolate">
+        {/* Star 3 (Left) & Star 2 (Right) Ambient Orange Side Glows */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-[380px] lg:left-[calc(50%-335.925px-864.74px)] top-[0.15px] w-[671.85px] h-[723.09px] opacity-50 blur-[50px]"
+          style={{
+            transform: "matrix(0, -1, -1, 0, 0, 0)",
+          }}
+        >
+          <svg
+            viewBox="0 0 672 723"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-full h-full"
+          >
+            <path
+              d="M336 0C368 245 480 510 672 723H0C192 510 304 245 336 0Z"
+              fill="#FF8A3D"
+            />
+          </svg>
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-[380px] lg:right-auto lg:left-[calc(50%-335.925px+812.93px)] top-[0.15px] w-[671.85px] h-[723.09px] opacity-50 blur-[50px]"
+          style={{
+            transform: "rotate(-90deg)",
+          }}
+        >
+          <svg
+            viewBox="0 0 672 723"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-full h-full"
+          >
+            <path
+              d="M336 0C368 245 480 510 672 723H0C192 510 304 245 336 0Z"
+              fill="#FF8A3D"
+            />
+          </svg>
+        </div>
 
         <div className="relative z-10 w-full max-w-[1401px] mx-auto px-5 sm:px-8 xl:px-0 flex flex-col items-center gap-[60px]">
           {/* Cards Container */}
