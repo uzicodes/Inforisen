@@ -16,7 +16,7 @@ const steps = [
     description:
       "Deposit from as little as $1 using 10+ payment methods. Balance updates instantly.",
     action: "Check Payment Methods",
-    href: "#pricing",
+    href: "#payment-methods",
   },
   {
     numeral: "III",
