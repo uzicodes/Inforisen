@@ -4,6 +4,7 @@ import SmmServicesSection from "@/components/SmmServicesSection";
 import HowToUseSmmPanelSection from "@/components/HowToUseSmmPanelSection";
 import PaymentMethodsSection from "@/components/PaymentMethodsSection";
 import KeyFeaturesSection from "@/components/KeyFeaturesSection";
+import StorySection from "@/components/StorySection";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <HowToUseSmmPanelSection />
       <PaymentMethodsSection />
       <KeyFeaturesSection />
+      <StorySection />
     </main>
   );
 }
