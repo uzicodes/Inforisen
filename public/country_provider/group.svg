@@ -1,0 +1,42 @@
+<svg width="518" height="808" viewBox="0 0 518 808" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0 3H156C169.255 3 180 13.7452 180 27V227C180 240.255 169.255 251 156 251H0" stroke-width="6" stroke="url(#side-left)" stroke-opacity="0.7"/>
+  <path d="M0 371H156C169.255 371 180 381.745 180 395V595C180 608.255 169.255 619 156 619H0" stroke-width="6" stroke="url(#side-left)" stroke-opacity="0.7"/>
+  <path d="M518 435L362 435C348.745 435 338 424.255 338 411L338 211C338 197.745 348.745 187 362 187L518 187" stroke-width="6" stroke="url(#side-right)" stroke-opacity="0.7"/>
+  <path d="M518 805L362 805C348.745 805 338 794.255 338 781L338 579C338 565.745 348.745 555 362 555L518 555" stroke-width="6" stroke="url(#side-right)" stroke-opacity="0.7"/>
+
+  <path d="M189 127H248" stroke="url(#dash)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.7"/>
+  <path d="M184 127L189 124.113V129.887L184 127Z" fill="url(#dash)" fill-opacity="0.7"/>
+  <path d="M189 495H248" stroke="url(#dash)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.7"/>
+  <path d="M184 495L189 492.113V497.887L184 495Z" fill="url(#dash)" fill-opacity="0.7"/>
+  <path d="M272 311H331" stroke="url(#dash)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.7"/>
+  <path d="M336 311L331 308.113V313.887L336 311Z" fill="url(#dash)" fill-opacity="0.7"/>
+  <path d="M272 680H331" stroke="url(#dash)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.7"/>
+  <path d="M336 680L331 677.113V682.887L336 680Z" fill="url(#dash)" fill-opacity="0.7"/>
+
+  <line x1="260" y1="128" x2="260" y2="678" stroke-width="4" stroke-linecap="round" stroke="url(#spine)" stroke-opacity="0.7"/>
+  <circle cx="260" cy="127" r="12" fill="#FF8A3D"/>
+  <circle cx="260" cy="311" r="12" fill="#FF8A3D"/>
+  <circle cx="260" cy="495" r="12" fill="#FF8A3D"/>
+  <circle cx="260" cy="680" r="12" fill="#FF8A3D"/>
+
+  <defs>
+    <linearGradient id="side-left" x1="0" y1="127" x2="180" y2="127" gradientUnits="userSpaceOnUse">
+      <stop offset="0.081934" stop-color="#FDF5A6" stop-opacity="0"/>
+      <stop offset="0.706057" stop-color="#FDF5A6"/>
+      <stop offset="1" stop-color="#FF8A3D"/>
+    </linearGradient>
+    <linearGradient id="side-right" x1="518" y1="311" x2="338" y2="311" gradientUnits="userSpaceOnUse">
+      <stop offset="0.081934" stop-color="#FDF5A6" stop-opacity="0"/>
+      <stop offset="0.706057" stop-color="#FDF5A6"/>
+      <stop offset="1" stop-color="#FF8A3D"/>
+    </linearGradient>
+    <linearGradient id="dash" x1="184" y1="127" x2="336" y2="127" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FAF180"/>
+      <stop offset="1" stop-color="#FF8A3D"/>
+    </linearGradient>
+    <linearGradient id="spine" x1="260" y1="127" x2="260" y2="680" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDF5A6"/>
+      <stop offset="1" stop-color="#FF8A3D"/>
+    </linearGradient>
+  </defs>
+</svg>
