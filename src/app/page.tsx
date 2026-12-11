@@ -14,6 +14,7 @@ import CountryProviderSection from "@/components/CountryProviderSection";
 import FAQSection from "@/components/FAQSection";
 import BlogSection from "@/components/BlogSection";
 import PaymentTrustSection from "@/components/PaymentTrustSection";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -35,6 +36,7 @@ export default function Home() {
       <FAQSection />
       <BlogSection />
       <PaymentTrustSection />
+      <Footer />
     </main>
   );
 }

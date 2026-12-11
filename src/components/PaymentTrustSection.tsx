@@ -60,7 +60,7 @@ function PaymentPanel({
           method === "nexus" ? (
             <div
               key={method}
-              className="mx-auto flex h-[64px] w-full max-w-[120px] items-center justify-center rounded-lg border border-[#8F542E]/70 bg-black"
+              className="mx-auto flex aspect-[155/100] w-full max-w-[120px] items-center justify-center rounded-lg border border-[#8F542E]/70 bg-black"
             >
               <Image
                 src="/payment/nexus.svg"
