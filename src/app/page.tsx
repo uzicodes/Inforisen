@@ -8,6 +8,7 @@ import StorySection from "@/components/StorySection";
 import AdvantagesSection from "@/components/AdvantagesSection";
 import MarketingSection from "@/components/MarketingSection";
 import AffiliateSection from "@/components/AffiliateSection";
+import WhyChooseSection from "@/components/WhyChooseSection";
 
 export default function Home() {
   return (
@@ -22,6 +23,8 @@ export default function Home() {
       <AdvantagesSection />
       <MarketingSection />
       <AffiliateSection />
+      <WhyChooseSection />
+      <KeyFeaturesSection sectionId="key-features-repeat" />
     </main>
   );
 }

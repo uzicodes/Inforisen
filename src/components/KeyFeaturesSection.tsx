@@ -36,11 +36,15 @@ function FourPointStar({ size }: { size: number }) {
   );
 }
 
-export default function KeyFeaturesSection() {
+export default function KeyFeaturesSection({
+  sectionId = "key-features",
+}: {
+  sectionId?: string;
+}) {
   return (
     <section
-      id="key-features"
-      aria-labelledby="key-features-heading"
+      id={sectionId}
+      aria-labelledby={`${sectionId}-heading`}
       className="relative isolate min-h-[914px] w-full overflow-hidden bg-black px-5 pt-[200px] pb-[79px] sm:px-8"
     >
       <div
@@ -72,7 +76,7 @@ export default function KeyFeaturesSection() {
 
           <div className="flex w-full flex-col items-center gap-4">
             <h2
-              id="key-features-heading"
+              id={`${sectionId}-heading`}
               className="font-mono text-[28px] font-medium leading-[140%] tracking-[-0.04em] text-[#F7F2F2]"
             >
               Key Features of Our SMM Panel
