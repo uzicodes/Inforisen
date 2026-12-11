@@ -12,6 +12,8 @@ import WhyChooseSection from "@/components/WhyChooseSection";
 import ClientFeedbackSection from "@/components/ClientFeedbackSection";
 import CountryProviderSection from "@/components/CountryProviderSection";
 import FAQSection from "@/components/FAQSection";
+import BlogSection from "@/components/BlogSection";
+import PaymentTrustSection from "@/components/PaymentTrustSection";
 
 export default function Home() {
   return (
@@ -31,6 +33,8 @@ export default function Home() {
       <ClientFeedbackSection />
       <CountryProviderSection />
       <FAQSection />
+      <BlogSection />
+      <PaymentTrustSection />
     </main>
   );
 }
