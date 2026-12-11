@@ -6,6 +6,7 @@ import PaymentMethodsSection from "@/components/PaymentMethodsSection";
 import KeyFeaturesSection from "@/components/KeyFeaturesSection";
 import StorySection from "@/components/StorySection";
 import AdvantagesSection from "@/components/AdvantagesSection";
+import MarketingSection from "@/components/MarketingSection";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <KeyFeaturesSection />
       <StorySection />
       <AdvantagesSection />
+      <MarketingSection />
     </main>
   );
 }
