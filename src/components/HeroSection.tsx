@@ -59,7 +59,6 @@ export default function HeroSection() {
               alt=""
               width={1260}
               height={753}
-              preload
               unoptimized
               className="w-full h-auto"
             />
@@ -264,7 +263,6 @@ export default function HeroSection() {
                 alt="Campaign board"
                 width={324}
                 height={249}
-                preload
                 unoptimized
                 className="w-full h-auto object-contain"
               />
@@ -294,7 +292,6 @@ export default function HeroSection() {
                 alt="Growth analytics"
                 width={438}
                 height={503}
-                preload
                 unoptimized
                 className="w-full h-auto object-contain"
               />
@@ -325,7 +322,6 @@ export default function HeroSection() {
                     alt={social.name}
                     width={social.width}
                     height={social.height}
-                    preload
                     unoptimized
                     className="w-full h-full object-contain drop-shadow-lg"
                   />

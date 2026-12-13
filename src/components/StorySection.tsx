@@ -15,7 +15,6 @@ export default function StorySection() {
         width={1920}
         height={705}
         unoptimized
-        priority
         className="pointer-events-none absolute left-1/2 top-0 z-0 h-[705px] w-[1920px] max-w-none -translate-x-1/2"
       />
 
@@ -64,7 +63,6 @@ export default function StorySection() {
             width={600}
             height={580}
             unoptimized
-            priority
             className="relative z-10 h-auto w-[min(580px,100%)] object-contain"
           />
         </div>
