@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 
 interface PlatformItem {
@@ -145,10 +145,12 @@ export default function SmmServicesSection() {
   const renderTabButton = (platform: PlatformItem) => {
     const isActive = activeTab === platform.id;
     return (
-      <button
+      <motion.button
         key={platform.id}
         type="button"
         onClick={() => setActiveTab(platform.id)}
+        whileHover={{ y: -2 }}
+        whileTap={{ scale: 0.98 }}
         aria-pressed={isActive}
         className={`h-[56px] w-full rounded-[12px] px-[16px] xl:px-[20px] py-[12px] flex items-center justify-center gap-[8px] cursor-pointer transition-all ${
           isActive
@@ -167,7 +169,7 @@ export default function SmmServicesSection() {
         <span className="font-sans font-semibold text-[15px] xl:text-[16px] leading-[150%] text-[#F7F2F2] whitespace-nowrap">
           {platform.name}
         </span>
-      </button>
+      </motion.button>
     );
   };
 
@@ -214,7 +216,7 @@ export default function SmmServicesSection() {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="w-full max-w-[885px] mx-auto flex flex-col items-center text-center gap-[16px]"
         >
@@ -270,6 +272,7 @@ export default function SmmServicesSection() {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
+          whileHover={{ y: -3 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, delay: 0.15 }}
           className="w-full min-h-[499px] rounded-[20px] bg-white/[0.02] border border-white/[0.07] p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12"
@@ -422,7 +425,7 @@ export default function SmmServicesSection() {
         <motion.a
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, delay: 0.2 }}
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.98 }}

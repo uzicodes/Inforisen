@@ -124,7 +124,7 @@ export default function AdvantagesSection() {
           {advantages.map((advantage) => (
             <article
               key={advantage.title}
-              className="flex min-h-[370px] flex-col items-start gap-8 rounded-[20px] bg-[linear-gradient(180deg,#010101_20.03%,#FF8A3D_293.36%)] p-8"
+              className="motion-card flex min-h-[370px] flex-col items-start gap-8 rounded-[20px] bg-[linear-gradient(180deg,#010101_20.03%,#FF8A3D_293.36%)] p-8"
             >
               <Image
                 src={advantage.image}

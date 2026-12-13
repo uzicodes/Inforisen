@@ -50,7 +50,7 @@ function PaymentPanel({
   methods: string[];
 }) {
   return (
-    <div className="relative rounded-[12px] border border-[#8F542E] bg-black/80 p-3 pt-6 sm:p-4 sm:pt-7">
+    <div className="motion-card relative rounded-[12px] border border-[#8F542E] bg-black/80 p-3 pt-6 sm:p-4 sm:pt-7">
       <h3 className="absolute -top-[13px] left-7 flex items-center gap-2 bg-black px-2 font-sans text-xs font-semibold text-[#D2D2D2] sm:left-10">
         {title}
         <span className={markClassName}>{mark}</span>

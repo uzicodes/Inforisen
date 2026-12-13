@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
 import { Lock, Sun, Moon, Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
@@ -17,6 +17,8 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [isDark, setIsDark] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { scrollY } = useScroll();
+  const glassOpacity = useTransform(scrollY, [0, 80], [0, 0.16]);
 
   return (
     <motion.header
@@ -25,8 +27,13 @@ export default function Navbar() {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="fixed top-0 left-0 right-0 z-50 h-[88px] bg-[#1B1718]/90 backdrop-blur-md border-b border-white/[0.06]"
     >
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-black/60 backdrop-blur-[8px]"
+        style={{ opacity: glassOpacity }}
+      />
       {/* Subtle 4% Figma glass sheen layered over the dark base */}
-      <div className="w-full h-full bg-white/[0.04]">
+      <div className="relative z-10 w-full h-full bg-white/[0.04]">
         <div className="max-w-[1400px] mx-auto h-full px-5 sm:px-8 2xl:px-0 py-[28px] flex items-center justify-between">
           {/* Brand Logo */}
           <Link
@@ -76,12 +83,12 @@ export default function Navbar() {
                 }`}
               />
               <motion.span
-                layout
+                animate={{ x: isDark ? 30 : 0 }}
                 transition={{ type: "spring", stiffness: 500, damping: 32 }}
-                className={`relative z-10 w-[26px] h-[26px] rounded-full flex items-center justify-center shadow-[0px_4px_10px_rgba(0,0,0,0.4)] ${
+                className={`absolute left-[3px] top-[3px] z-10 w-[26px] h-[26px] rounded-full flex items-center justify-center shadow-[0px_4px_10px_rgba(0,0,0,0.4)] ${
                   isDark
-                    ? "ml-auto bg-gradient-to-br from-[#FFCA61] via-[#FF9C4D] to-[#FF793E] text-[#231F20]"
-                    : "mr-auto bg-[#231F20] text-[#FFCA61]"
+                    ? "bg-gradient-to-br from-[#FFCA61] via-[#FF9C4D] to-[#FF793E] text-[#231F20]"
+                    : "bg-[#231F20] text-[#FFCA61]"
                 }`}
               >
                 {isDark ? (
@@ -109,10 +116,11 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-[#1B1718]/95 backdrop-blur-xl border-b border-[#8F542E]/40 overflow-hidden"
+            initial={{ opacity: 0, scaleY: 0 }}
+            animate={{ opacity: 1, scaleY: 1 }}
+            exit={{ opacity: 0, scaleY: 0 }}
+            style={{ transformOrigin: "top" }}
+            className="relative z-20 lg:hidden bg-[#1B1718]/95 backdrop-blur-xl border-b border-[#8F542E]/40 overflow-hidden"
           >
             <div className="px-6 py-5 flex flex-col gap-4">
               {NAV_LINKS.map((item) => (

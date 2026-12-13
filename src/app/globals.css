@@ -14,6 +14,17 @@
   --color-dark-body: #D2D2D2;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+/* Keep shared hover transitions on compositor-friendly properties. */
+.transition-all,
+.transition-colors {
+  transition-property: transform, opacity;
+}
+
 /* Exact Figma Primary Orange Button with Inner Glow & Drop Shadow */
 .btn-orange-glow {
   background: linear-gradient(180deg, #FF8A3D 0%, #FE6511 100%);
@@ -22,19 +33,61 @@
     0px 4px 4px rgba(255, 138, 61, 0.16),
     inset 0px 1px 16px 2px #FFEDDB,
     inset 0px 1px 4px 2px #FFEDDB;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .btn-orange-glow:hover {
-  filter: brightness(1.06);
-  box-shadow:
-    0px 28px 38px rgba(255, 138, 61, 0.32),
-    0px 6px 12px rgba(255, 138, 61, 0.25),
-    inset 0px 1px 18px 2px #FFEDDB,
-    inset 0px 1px 4px 2px #FFEDDB;
+  transform: translateY(-1px) scale(1.025);
 }
 
 /* Exact Figma Counter Stat Card Multi-Ring Border & Gradient */
+.btn-orange-glow:active {
+  transform: scale(0.97);
+}
+
+.btn-shimmer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  position: absolute;
+  z-index: 0;
+  top: -60%;
+  left: -45%;
+  width: 34%;
+  height: 220%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.34),
+    transparent
+  );
+  content: "";
+  pointer-events: none;
+  transform: translateX(-220%) rotate(20deg);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-shimmer:hover::after,
+.btn-shimmer:focus-visible::after {
+  transform: translateX(620%) rotate(20deg);
+}
+
+.btn-shimmer > * {
+  position: relative;
+  z-index: 1;
+}
+
+.motion-card {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.motion-card:hover {
+  transform: translateY(-4px);
+}
+
 .stat-card-surface {
   background: linear-gradient(112.95deg, #231F20 18.8%, #1C1717 73.04%, #FF7700 125.63%);
   box-shadow:
@@ -101,4 +154,29 @@
 .client-feedback-range:focus-visible {
   outline: 2px solid #ff8a3d;
   outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn-orange-glow:hover,
+  .btn-orange-glow:active,
+  .motion-card:hover {
+    transform: none;
+  }
+
+  .group .transition-transform,
+  .group .transition-opacity {
+    transition: none;
+  }
+
+  .group:hover .transition-transform {
+    transform: none;
+  }
+
+  .btn-shimmer::after {
+    display: none;
+  }
 }

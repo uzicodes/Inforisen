@@ -140,7 +140,7 @@ export default function ClientFeedbackSection() {
                 key={`${testimonial.name}-${index}`}
                 data-feedback-card
                 aria-hidden={isVisualClone}
-                className={`flex w-[calc(100vw-40px)] max-w-[540px] shrink-0 flex-col gap-4 transition-opacity duration-300 ${
+                className={`motion-card flex w-[calc(100vw-40px)] max-w-[540px] shrink-0 flex-col gap-4 transition-opacity duration-300 ${
                   isActive ? "opacity-100" : "opacity-40"
                 }`}
               >

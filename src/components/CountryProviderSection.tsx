@@ -71,7 +71,7 @@ function CountryCard({
 }) {
   return (
     <article
-      className={`flex flex-col justify-center gap-3 border border-[#8F542E]/70 bg-[#0B0908]/90 px-6 py-5 sm:px-8 ${
+      className={`motion-card flex flex-col justify-center gap-3 border border-[#8F542E]/70 bg-[#0B0908]/90 px-6 py-5 sm:px-8 ${
         mobile
           ? "min-h-[170px] w-full rounded-[4px]"
           : "h-[200px] w-[calc(50%_-_120px)] rounded-[4px]"

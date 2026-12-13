@@ -92,7 +92,7 @@ export default function KeyFeaturesSection({
           {features.map((feature) => (
             <article
               key={feature.title}
-              className="relative isolate flex min-h-[361px] flex-col overflow-hidden rounded-[20px] border-4 border-[#8F542E] bg-[#231F20] p-8 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+              className="motion-card relative isolate flex min-h-[361px] flex-col overflow-hidden rounded-[20px] border-4 border-[#8F542E] bg-[#231F20] p-8 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
             >
               <div
                 aria-hidden="true"

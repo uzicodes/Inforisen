@@ -87,7 +87,7 @@ export default function BlogSection() {
           className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
         >
           {posts.map((post) => (
-            <article key={post.title} className="flex min-w-0 flex-col">
+            <article key={post.title} className="motion-card flex min-w-0 flex-col">
               <div className="relative aspect-[446/326] w-full overflow-hidden rounded-[12px]">
                 <Image
                   src={post.image}

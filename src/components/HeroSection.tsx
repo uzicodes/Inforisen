@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import {
   Lock,
   ArrowUpRight,
@@ -167,9 +167,9 @@ export default function HeroSection() {
               <AnimatePresence>
                 {showSignInForm && (
                   <motion.form
-                    initial={{ opacity: 0, height: 0, marginTop: 0 }}
-                    animate={{ opacity: 1, height: "auto", marginTop: 20 }}
-                    exit={{ opacity: 0, height: 0, marginTop: 0 }}
+                    initial={{ opacity: 0, y: -8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
                     onSubmit={(e) => e.preventDefault()}
                     className="overflow-hidden max-w-[572px]"
                   >
@@ -351,7 +351,7 @@ export default function HeroSection() {
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
             className="w-full lg:max-w-[585px] flex flex-col items-start gap-[16px]"
           >
@@ -376,7 +376,7 @@ export default function HeroSection() {
           <motion.div
             initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
             className="w-full lg:max-w-[584px] flex flex-col items-start gap-[24px]"
           >

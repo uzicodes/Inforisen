@@ -1,3 +1,4 @@
+import { MotionConfig } from "motion/react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import SmmServicesSection from "@/components/SmmServicesSection";
@@ -15,28 +16,61 @@ import FAQSection from "@/components/FAQSection";
 import BlogSection from "@/components/BlogSection";
 import PaymentTrustSection from "@/components/PaymentTrustSection";
 import Footer from "@/components/Footer";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#231F20] text-[#F7F2F2]">
-      <Navbar />
-      <HeroSection />
-      <SmmServicesSection />
-      <HowToUseSmmPanelSection />
-      <PaymentMethodsSection />
-      <KeyFeaturesSection />
-      <StorySection />
-      <AdvantagesSection />
-      <MarketingSection />
-      <AffiliateSection />
-      <WhyChooseSection />
-      <KeyFeaturesSection sectionId="key-features-repeat" />
-      <ClientFeedbackSection />
-      <CountryProviderSection />
-      <FAQSection />
-      <BlogSection />
-      <PaymentTrustSection />
-      <Footer />
-    </main>
+    <MotionConfig reducedMotion="user">
+      <main className="min-h-screen bg-[#231F20] text-[#F7F2F2]">
+        <Navbar />
+        <HeroSection />
+        <ScrollReveal>
+          <SmmServicesSection />
+        </ScrollReveal>
+        <HowToUseSmmPanelSection />
+        <ScrollReveal>
+          <PaymentMethodsSection />
+        </ScrollReveal>
+        <ScrollReveal>
+          <KeyFeaturesSection />
+        </ScrollReveal>
+        <ScrollReveal>
+          <StorySection />
+        </ScrollReveal>
+        <ScrollReveal>
+          <AdvantagesSection />
+        </ScrollReveal>
+        <ScrollReveal>
+          <MarketingSection />
+        </ScrollReveal>
+        <ScrollReveal>
+          <AffiliateSection />
+        </ScrollReveal>
+        <ScrollReveal>
+          <WhyChooseSection />
+        </ScrollReveal>
+        <ScrollReveal>
+          <KeyFeaturesSection sectionId="key-features-repeat" />
+        </ScrollReveal>
+        <ScrollReveal>
+          <ClientFeedbackSection />
+        </ScrollReveal>
+        <ScrollReveal>
+          <CountryProviderSection />
+        </ScrollReveal>
+        <ScrollReveal>
+          <FAQSection />
+        </ScrollReveal>
+        <ScrollReveal>
+          <BlogSection />
+        </ScrollReveal>
+        <ScrollReveal>
+          <PaymentTrustSection />
+        </ScrollReveal>
+        <ScrollReveal>
+          <Footer />
+        </ScrollReveal>
+      </main>
+    </MotionConfig>
   );
 }

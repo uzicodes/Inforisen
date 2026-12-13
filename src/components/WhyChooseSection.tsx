@@ -38,7 +38,7 @@ export default function WhyChooseSection() {
           {platforms.map((platform) => (
             <article
               key={platform.name}
-              className="flex min-h-[200px] flex-col items-center justify-center gap-6 rounded-[20px] border border-[#8F542E]/60 bg-[#231F20]/80 px-6 py-8 shadow-[0_12px_40px_rgba(0,0,0,0.25)]"
+              className="motion-card flex min-h-[200px] flex-col items-center justify-center gap-6 rounded-[20px] border border-[#8F542E]/60 bg-[#231F20]/80 px-6 py-8 shadow-[0_12px_40px_rgba(0,0,0,0.25)]"
             >
               <Image
                 src={platform.image}

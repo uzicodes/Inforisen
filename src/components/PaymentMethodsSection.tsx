@@ -148,7 +148,7 @@ export default function PaymentMethodsSection() {
             <li
               key={method.name}
               aria-label={method.name}
-              className="relative z-10 flex size-[clamp(52px,5.72vw,80px)] items-center justify-center rounded-full bg-[#E8EBEE] shadow-[5px_5px_10px_rgba(136,150,163,0.4),-4px_-4px_10px_rgba(255,255,255,0.4),inset_5px_5px_5px_#FFFFFF,inset_-5px_-5px_10px_rgba(136,150,163,0.25)] lg:absolute lg:size-20"
+              className="motion-card relative z-10 flex size-[clamp(52px,5.72vw,80px)] items-center justify-center rounded-full bg-[#E8EBEE] shadow-[5px_5px_10px_rgba(136,150,163,0.4),-4px_-4px_10px_rgba(255,255,255,0.4),inset_5px_5px_5px_#FFFFFF,inset_-5px_-5px_10px_rgba(136,150,163,0.25)] lg:absolute lg:size-20"
               style={{
                 left: `${(method.x / 1400) * 100}%`,
                 top: `${(method.y / 524) * 100}%`,
