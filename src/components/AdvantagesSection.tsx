@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ScrollReveal from "@/components/ScrollReveal";
 
 const advantages = [
   {
@@ -121,10 +122,13 @@ export default function AdvantagesSection() {
         </header>
 
         <div className="grid w-full grid-cols-1 gap-[30px] md:grid-cols-2 xl:grid-cols-3">
-          {advantages.map((advantage) => (
-            <article
+          {advantages.map((advantage, index) => (
+            <ScrollReveal
+              as="article"
               key={advantage.title}
-              className="motion-card flex min-h-[370px] flex-col items-start gap-8 rounded-[20px] bg-[linear-gradient(180deg,#010101_20.03%,#FF8A3D_293.36%)] p-8"
+              variant={index % 2 === 0 ? "left" : "right"}
+              delay={index * 0.06}
+              className="motion-card flex min-h-[370px] flex-col items-start gap-8 rounded-[20px] border border-[#8F542E]/40 bg-[linear-gradient(180deg,#010101_20.03%,#FF8A3D_293.36%)] p-8 transition-colors hover:border-[#8F542E]"
             >
               <Image
                 src={advantage.image}
@@ -143,7 +147,7 @@ export default function AdvantagesSection() {
                   {advantage.description}
                 </p>
               </div>
-            </article>
+            </ScrollReveal>
           ))}
         </div>
       </div>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import ScrollReveal from "@/components/ScrollReveal";
 
 const features = [
   {
@@ -89,17 +90,20 @@ export default function KeyFeaturesSection({
         </header>
 
         <div className="grid w-full grid-cols-1 gap-[31px] md:grid-cols-2 xl:grid-cols-3">
-          {features.map((feature) => (
-            <article
+          {features.map((feature, index) => (
+            <ScrollReveal
+              as="article"
               key={feature.title}
-              className="motion-card relative isolate flex min-h-[361px] flex-col overflow-hidden rounded-[20px] border-4 border-[#8F542E] bg-[#231F20] p-8 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+              variant={index % 2 === 0 ? "left" : "right"}
+              delay={index * 0.08}
+              className="motion-card group relative isolate flex min-h-[361px] flex-col overflow-hidden rounded-[20px] border-4 border-[#8F542E] bg-[#231F20] p-8 shadow-[0_4px_4px_rgba(0,0,0,0.25)] transition-colors hover:border-[#8F542E]"
             >
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(70.15%_105.63%_at_11.4%_2.57%,rgba(255,255,255,0.1)_0%,rgba(255,255,255,0)_85.75%)]"
               />
               <div className="relative z-10 flex flex-col items-start gap-8">
-                <div className="relative isolate flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-4 border-[#8F542E] bg-[#231F20] shadow-[inset_16px_12px_9px_2px_rgba(255,255,255,0.1)]">
+                <div className="group/icon relative isolate flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-4 border-[#8F542E] bg-[#231F20] shadow-[inset_16px_12px_9px_2px_rgba(255,255,255,0.1)] transition-transform duration-300 group-hover:rotate-3 group-hover:scale-105">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(70.15%_105.63%_at_11.4%_2.57%,rgba(255,255,255,0.1)_0%,rgba(255,255,255,0)_85.75%)]"
@@ -124,7 +128,7 @@ export default function KeyFeaturesSection({
                   </p>
                 </div>
               </div>
-            </article>
+            </ScrollReveal>
           ))}
         </div>
 

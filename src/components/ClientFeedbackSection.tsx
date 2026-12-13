@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Star } from "lucide-react";
 import Image from "next/image";
+import { motion } from "motion/react";
 
 const clientFeedback =
   "I've been using inforisen's SMM panel services for a few months now, and the results blow me away. My social media following has grown significantly, and the engagement on my posts has skyrocketed. Thank you for delivering such amazing results!";
@@ -47,6 +48,9 @@ function FourPointStar({ size }: { size: number }) {
 export default function ClientFeedbackSection() {
   const carouselRef = useRef<HTMLDivElement>(null);
   const [carouselPosition, setCarouselPosition] = useState(1);
+  const [hoveredTestimonial, setHoveredTestimonial] = useState<number | null>(
+    null,
+  );
   const activePairStart = Math.min(carouselPosition, 2);
 
   useEffect(() => {
@@ -131,20 +135,41 @@ export default function ClientFeedbackSection() {
           }}
         >
           {testimonials.map((testimonial, index) => {
-            const isActive =
-              index === activePairStart || index === activePairStart + 1;
             const isVisualClone = index >= 2;
+            const opacity =
+              hoveredTestimonial === null
+                ? index === activePairStart || index === activePairStart + 1
+                  ? 1
+                  : 0.4
+                : hoveredTestimonial === index
+                  ? 1
+                  : 0.75;
 
             return (
-              <figure
+              <motion.figure
                 key={`${testimonial.name}-${index}`}
                 data-feedback-card
                 aria-hidden={isVisualClone}
-                className={`motion-card flex w-[calc(100vw-40px)] max-w-[540px] shrink-0 flex-col gap-4 transition-opacity duration-300 ${
-                  isActive ? "opacity-100" : "opacity-40"
-                }`}
+                initial={{ opacity: 0, scale: 0.94, y: index % 2 === 0 ? 8 : -8 }}
+                whileInView={{ opacity, scale: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.55,
+                  delay: index * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{ y: -4 }}
+                onHoverStart={() => setHoveredTestimonial(index)}
+                onHoverEnd={() => setHoveredTestimonial(null)}
+                className="flex w-[calc(100vw-40px)] max-w-[540px] shrink-0 flex-col gap-4 transition-opacity duration-300"
               >
                 <div className="relative flex min-h-[270px] flex-col items-start gap-5 rounded-[20px] border border-[#8F542E] bg-[linear-gradient(180deg,#151515_0%,#080808_100%)] p-6 sm:p-8">
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 rounded-[20px] shadow-[0_0_24px_rgba(143,84,46,0.38)] transition-opacity duration-300 ${
+                      hoveredTestimonial === index ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
                   <div
                     role="img"
                     aria-label="5 out of 5 stars"
@@ -187,7 +212,7 @@ export default function ClientFeedbackSection() {
                     </span>
                   </span>
                 </figcaption>
-              </figure>
+              </motion.figure>
             );
           })}
         </div>

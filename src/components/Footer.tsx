@@ -1,4 +1,6 @@
 import Image from "next/image";
+import AmbientGlow from "@/components/AmbientGlow";
+import ScrollReveal from "@/components/ScrollReveal";
 
 const socialLinks = [
   { label: "Facebook", image: "/hero/facebook.svg" },
@@ -21,7 +23,7 @@ const footerColumns = [
   {
     title: "Help",
     links: [
-      { label: "API", href: "#api" },
+      { label: "API", href: "#key-features" },
       { label: "Payment Method", href: "#payment-methods" },
       { label: "Blog", href: "#blog" },
       { label: "Tutorial Video", href: "#how-to-use-heading" },
@@ -88,14 +90,21 @@ export default function Footer() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 75% 55% at 50% 100%, rgba(255,247,237,0.42) 0%, rgba(255,224,98,0.2) 12%, rgba(255,138,61,0.12) 34%, transparent 70%), radial-gradient(ellipse 80% 75% at 50% 100%, rgba(255,138,61,0.1) 0%, transparent 72%)",
-        }}
-      />
+      >
+        <AmbientGlow
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 75% 55% at 50% 100%, rgba(255,247,237,0.42) 0%, rgba(255,224,98,0.2) 12%, rgba(255,138,61,0.12) 34%, transparent 70%), radial-gradient(ellipse 80% 75% at 50% 100%, rgba(255,138,61,0.1) 0%, transparent 72%)",
+          }}
+        />
+      </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col gap-10 sm:gap-12">
-        <div className="flex flex-col justify-between gap-8 border-b border-[#8F542E]/60 pb-6 lg:min-h-[147px] lg:flex-row lg:items-center">
+        <ScrollReveal
+          variant="up"
+          className="flex flex-col justify-between gap-8 border-b border-[#8F542E]/60 pb-6 lg:min-h-[147px] lg:flex-row lg:items-center"
+        >
           <div className="flex w-full max-w-[480px] flex-col items-start gap-4">
             <a
               href="#home"
@@ -141,10 +150,13 @@ export default function Footer() {
               ))}
             </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-[minmax(220px,1.5fr)_minmax(110px,0.75fr)_minmax(110px,0.75fr)_minmax(170px,1fr)_minmax(150px,0.9fr)] lg:gap-8">
-          <div className="col-span-2 flex flex-col gap-5 sm:col-span-1 lg:col-span-1">
+          <ScrollReveal
+            variant="up"
+            className="col-span-2 flex flex-col gap-5 sm:col-span-1 lg:col-span-1"
+          >
             <div>
               <h3 className="font-sans text-sm font-semibold leading-[150%] text-[#FF8A3D] sm:text-base">
                 Address
@@ -164,18 +176,23 @@ export default function Footer() {
                 info@dummy.com
               </a>
             </div>
-          </div>
+          </ScrollReveal>
 
-          {footerColumns.map((column) => (
-            <FooterLinkColumn
+          {footerColumns.map((column, index) => (
+            <ScrollReveal
               key={column.title}
-              title={column.title}
-              links={column.links}
-            />
+              variant="up"
+              delay={(index + 1) * 0.07}
+            >
+              <FooterLinkColumn title={column.title} links={column.links} />
+            </ScrollReveal>
           ))}
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-white/[0.08] py-5 lg:flex-row lg:items-center lg:justify-between">
+        <ScrollReveal
+          variant="clip"
+          className="flex flex-col gap-4 border-t border-white/[0.08] py-5 lg:flex-row lg:items-center lg:justify-between"
+        >
           <p className="font-sans text-[10px] font-normal leading-[150%] text-[#F7F2F2] sm:text-xs">
             © Copyright 2025 Inforisen | Owned and Operated by IT OPM | Trade
             License (TRAD/CHTG/00123/2025)
@@ -184,14 +201,14 @@ export default function Footer() {
             <span>Privacy Policy</span>
             <span>Terms &amp; Conditions</span>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
 
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[364px] overflow-hidden"
       >
-        <div
+        <AmbientGlow
           className="absolute inset-0"
           style={{
             background:

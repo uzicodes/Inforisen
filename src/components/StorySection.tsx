@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import MotionCTA from "@/components/MotionCTA";
 
 export default function StorySection() {
   return (
@@ -43,13 +44,13 @@ export default function StorySection() {
             </p>
           </div>
 
-          <a
+          <MotionCTA
             href="#signup"
-            className="btn-orange-glow inline-flex h-14 items-center justify-center gap-2 rounded-xl px-7 font-sans text-base font-semibold leading-[150%] text-[#F7F2F2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8A3D]"
+            className="inline-flex h-14 items-center justify-center gap-2 rounded-xl px-7 font-sans text-base font-semibold leading-[150%] text-[#F7F2F2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8A3D]"
           >
             Create An Account
             <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-          </a>
+          </MotionCTA>
         </div>
 
         <div className="relative flex min-h-[350px] items-center justify-center lg:min-h-[580px]">

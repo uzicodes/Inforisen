@@ -152,21 +152,25 @@ export default function SmmServicesSection() {
         whileHover={{ y: -2 }}
         whileTap={{ scale: 0.98 }}
         aria-pressed={isActive}
-        className={`h-[56px] w-full rounded-[12px] px-[16px] xl:px-[20px] py-[12px] flex items-center justify-center gap-[8px] cursor-pointer transition-all ${
-          isActive
-            ? "btn-orange-glow"
-            : "bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] hover:border-[#8F542E]/60"
-        }`}
+        className="relative isolate flex h-[56px] w-full cursor-pointer items-center justify-center gap-[8px] overflow-hidden rounded-[12px] border border-white/[0.06] bg-white/[0.04] px-[16px] py-[12px] transition-all hover:border-[#8F542E]/60 hover:bg-white/[0.08] xl:px-[20px]"
       >
+        {isActive && (
+          <motion.span
+            layoutId="active-service-tab"
+            aria-hidden="true"
+            className="absolute inset-0 rounded-[12px] bg-[linear-gradient(180deg,#FF8A3D_0%,#FE6511_100%)] shadow-[inset_0_1px_16px_2px_#FFEDDB,inset_0_1px_4px_2px_#FFEDDB]"
+            transition={{ type: "spring", stiffness: 420, damping: 34 }}
+          />
+        )}
         <Image
           src={platform.icon}
           alt={platform.name}
           width={24}
           height={24}
           unoptimized
-          className="w-6 h-6 shrink-0 object-contain"
+          className="relative z-10 h-6 w-6 shrink-0 object-contain"
         />
-        <span className="font-sans font-semibold text-[15px] xl:text-[16px] leading-[150%] text-[#F7F2F2] whitespace-nowrap">
+        <span className="relative z-10 whitespace-nowrap font-sans text-[15px] font-semibold leading-[150%] text-[#F7F2F2] xl:text-[16px]">
           {platform.name}
         </span>
       </motion.button>
@@ -349,13 +353,14 @@ export default function SmmServicesSection() {
             </motion.div>
 
             {/* Platform 3D Badge (Top-Right): facebook_big.svg for Facebook, glass medallion for other tabs */}
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="popLayout">
               <motion.div
                 key={currentPlatform.id}
-                initial={{ opacity: 0, scale: 0.85, y: 6 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.85, y: -6 }}
-                transition={{ duration: 0.25 }}
+                initial={{ opacity: 0, scale: 0.94, rotateX: 12, y: 32 }}
+                animate={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: -12 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformPerspective: 1000 }}
                 className="absolute right-4 sm:right-8 top-2 sm:top-4 z-30 pointer-events-none"
               >
                 {currentPlatform.id === "Facebook" ? (
@@ -387,13 +392,14 @@ export default function SmmServicesSection() {
 
           {/* Right Column: Platform Details (max-w-[600px], gap-[32px]) */}
           <div className="w-full max-w-[600px] flex flex-col items-start">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="popLayout">
               <motion.div
                 key={currentPlatform.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, rotateX: 12, y: 32 }}
+                animate={{ opacity: 1, rotateX: 0, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformPerspective: 1000 }}
                 className="w-full flex flex-col items-start gap-[32px]"
               >
                 <div className="flex flex-col items-start gap-[16px]">
@@ -406,9 +412,10 @@ export default function SmmServicesSection() {
                 </div>
 
                 <motion.a
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.98 }}
-                  href="#pricing"
+                  whileHover={{ scale: 1.025, y: -1 }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 24 }}
+                  href="#services"
                   className="btn-orange-glow h-[56px] px-[28px] rounded-[12px] inline-flex items-center justify-center gap-[8px]"
                 >
                   <span className="font-sans font-semibold text-[16px] leading-[150%] text-[#F7F2F2]">
@@ -423,13 +430,10 @@ export default function SmmServicesSection() {
 
         {/* Bottom Section CTA Button */}
         <motion.a
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.98 }}
-          href="#pricing"
+          whileHover={{ scale: 1.025, y: -1 }}
+          whileTap={{ scale: 0.97 }}
+          transition={{ type: "spring", stiffness: 400, damping: 24 }}
+          href="#services"
           className="btn-orange-glow min-w-[298px] h-[56px] px-[28px] rounded-[12px] inline-flex items-center justify-center gap-[8px]"
         >
           <span className="font-sans font-semibold text-[16px] leading-[150%] text-[#F7F2F2]">

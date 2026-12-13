@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Star } from "lucide-react";
+import ScrollReveal from "@/components/ScrollReveal";
 
 const platforms = [
   { name: "Facebook", image: "/advantages/facebook.svg" },
@@ -35,10 +36,13 @@ export default function WhyChooseSection() {
         </header>
 
         <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-3">
-          {platforms.map((platform) => (
-            <article
+          {platforms.map((platform, index) => (
+            <ScrollReveal
+              as="article"
               key={platform.name}
-              className="motion-card flex min-h-[200px] flex-col items-center justify-center gap-6 rounded-[20px] border border-[#8F542E]/60 bg-[#231F20]/80 px-6 py-8 shadow-[0_12px_40px_rgba(0,0,0,0.25)]"
+              variant={index === 1 ? "scale" : index === 0 ? "left" : "right"}
+              delay={index * 0.08}
+              className="motion-card group flex min-h-[200px] flex-col items-center justify-center gap-6 rounded-[20px] border border-[#8F542E]/60 bg-[#231F20]/80 px-6 py-8 shadow-[0_12px_40px_rgba(0,0,0,0.25)] transition-colors hover:border-[#8F542E]"
             >
               <Image
                 src={platform.image}
@@ -46,7 +50,7 @@ export default function WhyChooseSection() {
                 width={268}
                 height={80}
                 unoptimized
-                className="h-16 max-w-full object-contain"
+                className="h-16 max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
               />
               <div
                 role="img"
@@ -64,7 +68,7 @@ export default function WhyChooseSection() {
                   5/5
                 </span>
               </div>
-            </article>
+            </ScrollReveal>
           ))}
         </div>
       </div>

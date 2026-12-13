@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import ScrollReveal from "@/components/ScrollReveal";
+import MotionCTA from "@/components/MotionCTA";
 
 const posts = [
   {
@@ -86,8 +88,14 @@ export default function BlogSection() {
           id="blog-posts"
           className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
         >
-          {posts.map((post) => (
-            <article key={post.title} className="motion-card flex min-w-0 flex-col">
+          {posts.map((post, index) => (
+            <ScrollReveal
+              as="article"
+              key={post.title}
+              variant="flipUp"
+              delay={index * 0.09}
+              className="motion-card flex min-w-0 flex-col"
+            >
               <div className="relative aspect-[446/326] w-full overflow-hidden rounded-[12px]">
                 <Image
                   src={post.image}
@@ -121,17 +129,17 @@ export default function BlogSection() {
                   <ArrowUpRight aria-hidden="true" className="size-3.5" />
                 </a>
               </div>
-            </article>
+            </ScrollReveal>
           ))}
         </div>
 
-        <a
+        <MotionCTA
           href="#blog-posts"
-          className="btn-orange-glow inline-flex h-12 items-center justify-center gap-2 rounded-xl px-6 font-sans text-sm font-semibold text-[#F7F2F2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8A3D]"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-xl px-6 font-sans text-sm font-semibold text-[#F7F2F2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8A3D]"
         >
           View All Blog Posts
           <ArrowUpRight aria-hidden="true" className="size-4" />
-        </a>
+        </MotionCTA>
       </div>
     </section>
   );

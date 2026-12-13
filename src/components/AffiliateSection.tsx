@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { LockKeyhole } from "lucide-react";
+import AmbientGlow from "@/components/AmbientGlow";
+import MotionCTA from "@/components/MotionCTA";
 
 function FourPointStar({ size }: { size: number }) {
   return (
@@ -26,6 +28,13 @@ export default function AffiliateSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
+        <AmbientGlow
+          className="absolute left-[12%] top-[15%] h-[70%] w-[76%] rounded-full blur-[90px]"
+          style={{
+            background:
+              "radial-gradient(ellipse at center, rgba(255,138,61,0.2), rgba(254,101,17,0.08) 48%, transparent 76%)",
+          }}
+        />
         <div className="absolute left-[calc(50%-42.535px-627.46px)] top-[-360px] h-[843px] w-[85px] rotate-[25.32deg] bg-[linear-gradient(90deg,rgba(255,138,61,0.2)_0%,rgba(255,138,61,0)_100%)] blur-[40px]" />
         <div className="absolute left-[calc(50%-42.535px-627.46px)] top-[-156px] h-[843px] w-[85px] rotate-[25.32deg] bg-[linear-gradient(90deg,rgba(255,138,61,0.2)_0%,rgba(255,138,61,0)_100%)] blur-[40px]" />
       </div>
@@ -70,13 +79,13 @@ export default function AffiliateSection() {
             </div>
           </div>
 
-          <a
+          <MotionCTA
             href="#signup"
-            className="btn-orange-glow inline-flex h-14 items-center justify-center gap-2 rounded-xl px-7 font-sans text-base font-semibold leading-[150%] text-[#F7F2F2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8A3D]"
+            className="inline-flex h-14 items-center justify-center gap-2 rounded-xl px-7 font-sans text-base font-semibold leading-[150%] text-[#F7F2F2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8A3D]"
           >
             <LockKeyhole aria-hidden="true" className="h-4 w-4" />
             Sign Up for Free
-          </a>
+          </MotionCTA>
         </div>
 
         <div

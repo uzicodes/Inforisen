@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ScrollReveal from "@/components/ScrollReveal";
 
 const verifiedByPay = [
   "visa",
@@ -96,18 +97,22 @@ export default function PaymentTrustSection() {
       className="w-full bg-black px-5 pb-20 pt-10 sm:px-8"
     >
       <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-12">
-        <PaymentPanel
-          title="Verified by"
-          mark="Pay"
-          markClassName="font-display text-xl font-bold italic leading-none text-[#7854B8]"
-          methods={verifiedByPay}
-        />
-        <PaymentPanel
-          title="Pay With"
-          mark="EPS"
-          markClassName="font-sans text-xl font-black italic leading-none tracking-[-0.08em] text-[#F04457]"
-          methods={epsPayments}
-        />
+        <ScrollReveal variant="flipUp">
+          <PaymentPanel
+            title="Verified by"
+            mark="Pay"
+            markClassName="font-display text-xl font-bold italic leading-none text-[#7854B8]"
+            methods={verifiedByPay}
+          />
+        </ScrollReveal>
+        <ScrollReveal variant="flipUp" delay={0.12}>
+          <PaymentPanel
+            title="Pay With"
+            mark="EPS"
+            markClassName="font-sans text-xl font-black italic leading-none tracking-[-0.08em] text-[#F04457]"
+            methods={epsPayments}
+          />
+        </ScrollReveal>
       </div>
     </section>
   );

@@ -168,6 +168,7 @@ function StepCard({
             href={step.href}
             whileHover={{ scale: 1.025, y: -1 }}
             whileTap={{ scale: 0.97 }}
+            transition={{ type: "spring", stiffness: 400, damping: 24 }}
             className="btn-orange-glow btn-shimmer group relative z-10 inline-flex h-14 items-center justify-center gap-2 rounded-xl px-7 font-sans text-base font-semibold leading-[150%] text-[#F7F2F2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8A3D]"
           >
             <span className="inline-flex transition-transform group-hover:-rotate-6">
@@ -370,9 +371,9 @@ export default function HowToUseSmmPanelSection() {
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           whileHover={{ scale: 1.025, y: -1 }}
           whileTap={{ scale: 0.97 }}
+          transition={{ type: "spring", stiffness: 400, damping: 24 }}
           className="btn-orange-glow btn-shimmer group relative z-30 inline-flex h-14 items-center justify-center gap-2 rounded-xl px-7 font-sans text-base font-semibold leading-[150%] text-[#F7F2F2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8A3D]"
         >
           <span>Get Started</span>

@@ -1,8 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "motion/react";
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+} from "motion/react";
+import AnimatedCounter from "@/components/AnimatedCounter";
 import {
   Lock,
   ArrowUpRight,
@@ -16,6 +22,7 @@ import {
   Ticket,
   Sparkles,
 } from "lucide-react";
+import HeroPlatformMarquee from "@/components/HeroPlatformMarquee";
 
 const SOCIAL_ICONS = [
   { name: "Facebook", src: "/hero/facebook.svg", width: 80, height: 80 },
@@ -40,13 +47,25 @@ const STATS_ROW_2 = [
 
 export default function HeroSection() {
   const [showSignInForm, setShowSignInForm] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.4]);
+  const heroVisualY = useTransform(scrollYProgress, [0, 1], [0, -40]);
 
   return (
-    <div id="home" className="relative w-full bg-[#231F20] overflow-hidden">
+    <div className="relative w-full overflow-hidden bg-[#231F20]">
       {/* =========================================================
           1. HERO SECTION (960px desktop height)
          ========================================================= */}
-      <section className="relative w-full min-h-[960px] pt-[120px] lg:pt-[96px] pb-16 flex items-center justify-center isolate">
+      <section
+        ref={heroRef}
+        id="home"
+        className="relative flex min-h-[960px] w-full items-center justify-center isolate pb-16 pt-[120px] lg:pt-[96px]"
+      >
         {/* Background Layer (bg) */}
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
           {/* Base Primary Black */}
@@ -99,30 +118,51 @@ export default function HeroSection() {
         </div>
 
         {/* Hero Foreground Container (max-w-1400px) */}
-        <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 sm:px-8 xl:px-0 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-4">
+        <motion.div
+          style={{ scale: heroScale, opacity: heroOpacity }}
+          className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col items-center justify-between gap-12 px-5 sm:px-8 lg:flex-row lg:gap-4 xl:px-0"
+        >
           {/* Left Column: Hero Content (654px) */}
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: "easeOut" }}
             className="w-full lg:w-[654px] flex flex-col items-start gap-[36px] lg:gap-[48px]"
           >
             {/* Title + Subtext */}
             <div className="flex flex-col items-start gap-[16px]">
               {/* Pill Tag */}
-              <div className="inline-flex items-center px-[16px] py-[6px] rounded-[8px] bg-[#231F20] border border-[#8F542E]">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-flex items-center rounded-[8px] border border-[#8F542E] bg-[#231F20] px-[16px] py-[6px]"
+              >
                 <span className="font-sans font-semibold text-[12px] leading-[16px] tracking-[0.15em] text-[#FF8A3D] uppercase">
                   World&apos;s #1 SMM PANEL
                 </span>
-              </div>
+              </motion.div>
 
               {/* Hero Display Headline (Poetsen One 48px) */}
-              <h1 className="font-display font-normal text-[36px] sm:text-[44px] lg:text-[48px] leading-[120%] text-[#F7F2F2]">
-                World&apos;s Best and Cheapest SMM Panel Services Provider
-              </h1>
+              <div className="overflow-hidden">
+                <motion.h1
+                  initial={{ y: "100%" }}
+                  animate={{ y: 0 }}
+                  transition={{
+                    duration: 0.7,
+                    delay: 0.12,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="font-display font-normal text-[36px] leading-[120%] text-[#F7F2F2] sm:text-[44px] lg:text-[48px]"
+                >
+                  World&apos;s Best and Cheapest SMM Panel Services Provider
+                </motion.h1>
+              </div>
 
               {/* Subtext */}
-              <div className="flex flex-col gap-[8px] max-w-[577px]">
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="flex max-w-[577px] flex-col gap-[8px]"
+              >
                 <p className="font-sans font-medium text-[15px] sm:text-[16px] leading-[160%] text-[#D2D2D2]">
                   4,562+ services across 12 platforms. 2.4M+ orders delivered.
                   Starting at $0.01/1K. Orders begin in 1 minute.
@@ -132,16 +172,25 @@ export default function HeroSection() {
                   <span className="text-[#FF8A3D] font-semibold">5% Bonus</span>{" "}
                   instantly.
                 </p>
-              </div>
+              </motion.div>
             </div>
 
             {/* Interactive CTA Buttons OR Expandable Inline Sign-In Form from Figma */}
-            <div className="w-full">
+            <motion.div
+              id="signup"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full"
+            >
               <div className="flex flex-wrap items-center gap-[12px]">
                 <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                  whileHover={{ scale: 1.025, y: -1 }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 24 }}
                   type="button"
+                  aria-expanded={showSignInForm}
+                  aria-controls="sign-in-form"
                   onClick={() => setShowSignInForm((prev) => !prev)}
                   className="btn-orange-glow h-[56px] px-[24px] min-w-[206px] rounded-[12px] flex items-center justify-center gap-[8px] cursor-pointer"
                 >
@@ -152,8 +201,9 @@ export default function HeroSection() {
                 </motion.button>
 
                 <motion.a
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                  whileHover={{ scale: 1.025, y: -1 }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 24 }}
                   href="#signup"
                   className="h-[56px] px-[24px] min-w-[200px] rounded-[12px] bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#8F542E] flex items-center justify-center transition-colors"
                 >
@@ -167,6 +217,7 @@ export default function HeroSection() {
               <AnimatePresence>
                 {showSignInForm && (
                   <motion.form
+                    id="sign-in-form"
                     initial={{ opacity: 0, y: -8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
@@ -204,12 +255,15 @@ export default function HeroSection() {
                         </span>
                       </button>
 
-                      <button
+                      <motion.button
                         type="submit"
+                        whileHover={{ scale: 1.025, y: -1 }}
+                        whileTap={{ scale: 0.97 }}
+                        transition={{ type: "spring", stiffness: 400, damping: 24 }}
                         className="btn-orange-glow h-[56px] px-[24px] rounded-[12px] font-sans font-semibold text-[16px] text-[#F7F2F2] cursor-pointer"
                       >
                         Login Now
-                      </button>
+                      </motion.button>
                     </div>
 
                     <div className="mt-3 flex items-center justify-between text-[14px]">
@@ -232,7 +286,7 @@ export default function HeroSection() {
                   </motion.form>
                 )}
               </AnimatePresence>
-            </div>
+            </motion.div>
           </motion.div>
 
           {/* Right Column: Hero Visual Composition (730px x 754px) */}
@@ -240,6 +294,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.75, delay: 0.15, ease: "easeOut" }}
+            style={{ y: heroVisualY }}
             className="relative w-full max-w-[730px] h-[520px] sm:h-[660px] lg:h-[754px] max-h-[754px] flex items-center justify-center"
           >
             {/* Glowing Orange Sphere Backdrop (Ellipse 2: 511x511px at left:167px, top:200px) */}
@@ -307,29 +362,12 @@ export default function HeroSection() {
               </div>
             </div>
 
-            {/* Bottom Glass Dock with 6 Social Icons (Rectangle 1: 542x128px) */}
-            <div className="absolute bottom-0 lg:bottom-auto lg:left-[152px] lg:top-[626px] z-40 w-full max-w-[542px] h-[96px] sm:h-[128px] rounded-[20px] bg-white/[0.04] backdrop-blur-md border border-white/[0.08] px-4 sm:px-7 flex items-center justify-between gap-2 shadow-2xl">
-              {SOCIAL_ICONS.map((social) => (
-                <motion.div
-                  key={social.name}
-                  whileHover={{ y: -6, scale: 1.08 }}
-                  transition={{ type: "spring", stiffness: 350, damping: 20 }}
-                  className="relative w-[46px] h-[46px] sm:w-[72px] sm:h-[72px] rounded-2xl flex items-center justify-center cursor-pointer"
-                  title={social.name}
-                >
-                  <Image
-                    src={social.src}
-                    alt={social.name}
-                    width={social.width}
-                    height={social.height}
-                    unoptimized
-                    className="w-full h-full object-contain drop-shadow-lg"
-                  />
-                </motion.div>
-              ))}
-            </div>
+            <HeroPlatformMarquee
+              platforms={SOCIAL_ICONS}
+              className="lg:bottom-auto lg:left-[152px] lg:top-[626px]"
+            />
           </motion.div>
-        </div>
+        </motion.div>
       </section>
 
       {/* =========================================================
@@ -390,7 +428,8 @@ export default function HeroSection() {
             <motion.a
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
-              href="#contact"
+              transition={{ type: "spring", stiffness: 400, damping: 24 }}
+              href="#footer"
               className="btn-orange-glow h-[56px] px-[28px] rounded-[12px] inline-flex items-center justify-center gap-[8px]"
             >
               <span className="font-sans font-semibold text-[16px] leading-[150%] text-[#F7F2F2]">
@@ -472,7 +511,7 @@ export default function HeroSection() {
                       {stat.label}
                     </span>
                     <span className="font-sans font-semibold text-[28px] leading-[36px] text-[#FF8A3D]">
-                      {stat.value}
+                      <AnimatedCounter value={stat.value} />
                     </span>
                   </motion.div>
                 );
@@ -502,7 +541,7 @@ export default function HeroSection() {
                       {stat.label}
                     </span>
                     <span className="font-sans font-semibold text-[28px] leading-[36px] text-[#FF8A3D]">
-                      {stat.value}
+                      <AnimatedCounter value={stat.value} />
                     </span>
                   </motion.div>
                 );
@@ -514,6 +553,7 @@ export default function HeroSection() {
           <motion.a
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 400, damping: 24 }}
             href="#services"
             className="btn-orange-glow w-full max-w-[280px] h-[56px] px-[24px] rounded-[12px] inline-flex items-center justify-center gap-[8px]"
           >

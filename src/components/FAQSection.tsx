@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 
 const questions = [
   {
@@ -59,7 +60,13 @@ export default function FAQSection() {
       />
 
       <div className="relative z-10 mx-auto grid min-h-[889px] w-full max-w-[1400px] grid-cols-1 items-center gap-12 px-5 pb-20 pt-[128px] sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 2xl:px-0">
-        <header className="flex flex-col items-start gap-5">
+        <motion.header
+          initial={{ clipPath: "inset(0 0 100% 0)" }}
+          whileInView={{ clipPath: "inset(0 0 0% 0)" }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col items-start gap-5"
+        >
           <span className="inline-flex items-center rounded-[8px] border border-[#8F542E] bg-[#231F20]/90 px-4 py-[6px] font-sans text-[12px] font-semibold leading-4 tracking-[0.15em] text-[#FF8A3D]">
             FAQ
           </span>
@@ -74,7 +81,7 @@ export default function FAQSection() {
             Find quick answers about getting started, services, payments, and
             managing your orders with Inforisen.
           </p>
-        </header>
+        </motion.header>
 
         <div className="flex w-full flex-col gap-3">
           {questions.map((item, index) => {
@@ -82,8 +89,16 @@ export default function FAQSection() {
             const answerId = `faq-answer-${index}`;
 
             return (
-              <article
+              <motion.article
                 key={item.question}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.07,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className={`overflow-hidden rounded-xl border transition-colors ${
                   isOpen
                     ? "border-[#8F542E]/80 bg-[#111111]/90"
@@ -101,22 +116,41 @@ export default function FAQSection() {
                     className="flex min-h-[64px] w-full items-center justify-between gap-5 px-5 py-4 text-left font-sans text-sm font-semibold leading-[150%] text-[#F7F2F2] focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#FF8A3D] sm:px-6 sm:text-base"
                   >
                     {item.question}
-                    <ChevronDown
+                    <motion.span
                       aria-hidden="true"
-                      className={`size-5 shrink-0 text-[#FF8A3D] transition-transform ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                    />
+                      animate={{ rotate: isOpen ? 180 : 0 }}
+                      transition={{ type: "spring", stiffness: 300, damping: 22 }}
+                      className="flex shrink-0"
+                    >
+                      <ChevronDown className="size-5 text-[#FF8A3D]" />
+                    </motion.span>
                   </button>
                 </h3>
                 <div
                   id={answerId}
-                  hidden={!isOpen}
-                  className="px-5 pb-5 font-sans text-sm font-medium leading-[160%] text-[#D2D2D2] sm:px-6"
+                  role="region"
+                  aria-hidden={!isOpen}
+                  className="overflow-hidden"
                 >
-                  {item.answer}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.p
+                        key="answer"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{
+                          height: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
+                          opacity: { duration: 0.2 },
+                        }}
+                        className="px-5 pb-5 font-sans text-sm font-medium leading-[160%] text-[#D2D2D2] sm:px-6"
+                      >
+                        {item.answer}
+                      </motion.p>
+                    )}
+                  </AnimatePresence>
                 </div>
-              </article>
+              </motion.article>
             );
           })}
         </div>

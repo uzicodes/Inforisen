@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Minus, Plus } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import MotionCTA from "@/components/MotionCTA";
 
 const audiences = [
   {
@@ -104,13 +106,13 @@ export default function MarketingSection() {
             </div>
           </header>
 
-          <a
+          <MotionCTA
             href="#signup"
-            className="btn-orange-glow inline-flex h-14 items-center justify-center gap-2 rounded-xl px-7 font-sans text-base font-semibold leading-[150%] text-[#F7F2F2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8A3D]"
+            className="inline-flex h-14 items-center justify-center gap-2 rounded-xl px-7 font-sans text-base font-semibold leading-[150%] text-[#F7F2F2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8A3D]"
           >
             Don&apos;t Wait
             <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-          </a>
+          </MotionCTA>
         </div>
 
         <div
@@ -122,18 +124,28 @@ export default function MarketingSection() {
             const isActive = activeAudience === index;
 
             return (
-              <article
+              <motion.article
                 key={audience.title}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.07,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{ y: -2 }}
                 className={
                   isActive
                     ? "rounded-[20px] bg-[linear-gradient(180deg,#FF8A3D_0%,#FE6511_100%)] p-6 shadow-[0_24px_32px_rgba(255,138,61,0.2)] sm:p-8"
                     : "border-b border-[#8F542E] py-6"
                 }
               >
-                <button
+                <motion.button
                   type="button"
                   aria-expanded={isActive}
                   onClick={() => setActiveAudience(isActive ? -1 : index)}
+                  whileTap={{ scale: 0.99 }}
                   className={`flex w-full items-center justify-between gap-5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8A3D] ${
                     isActive ? "text-[#F7F2F2]" : "text-[#D2D2D2]"
                   }`}
@@ -147,8 +159,10 @@ export default function MarketingSection() {
                   >
                     {audience.title}
                   </span>
-                  <span
+                  <motion.span
                     aria-hidden="true"
+                    animate={{ rotate: isActive ? 0 : 0 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 22 }}
                     className={`flex size-7 shrink-0 items-center justify-center rounded-lg ${
                       isActive
                         ? "bg-[#F7F2F2] text-[#FF8A3D]"
@@ -160,14 +174,23 @@ export default function MarketingSection() {
                     ) : (
                       <Plus className="size-4" />
                     )}
-                  </span>
-                </button>
-                {isActive && (
-                  <p className="mt-4 max-w-[590px] font-sans text-sm font-medium leading-[150%] text-[#F7F2F2]">
-                    {audience.description}
-                  </p>
-                )}
-              </article>
+                  </motion.span>
+                </motion.button>
+                <AnimatePresence initial={false}>
+                  {isActive && (
+                    <motion.p
+                      key="audience-description"
+                      initial={{ opacity: 0, y: 8, height: 0 }}
+                      animate={{ opacity: 1, y: 0, height: "auto" }}
+                      exit={{ opacity: 0, y: -4, height: 0 }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      className="mt-4 max-w-[590px] overflow-hidden font-sans text-sm font-medium leading-[150%] text-[#F7F2F2]"
+                    >
+                      {audience.description}
+                    </motion.p>
+                  )}
+                </AnimatePresence>
+              </motion.article>
             );
           })}
         </div>

@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import ScrollReveal from "@/components/ScrollReveal";
+import MotionCTA from "@/components/MotionCTA";
 
 const paymentMethods = [
   {
@@ -123,13 +125,13 @@ export default function PaymentMethodsSection() {
           </div>
         </div>
 
-        <a
+        <MotionCTA
           href="#signup"
-          className="btn-orange-glow inline-flex h-14 w-[224px] items-center justify-center gap-2 rounded-xl px-7 font-sans text-base font-semibold leading-[150%] text-[#F7F2F2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8A3D]"
+          className="inline-flex h-14 w-[224px] items-center justify-center gap-2 rounded-xl px-7 font-sans text-base font-semibold leading-[150%] text-[#F7F2F2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8A3D]"
         >
           Create An Account
           <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-        </a>
+        </MotionCTA>
       </header>
 
       <div className="relative mx-auto h-[524px] w-full max-w-[1400px]">
@@ -144,10 +146,13 @@ export default function PaymentMethodsSection() {
         />
 
         <ul className="relative z-10 mx-auto grid h-full w-full grid-cols-4 place-items-center gap-x-2 gap-y-8 px-5 py-8 sm:px-8 lg:absolute lg:inset-0 lg:block lg:px-0 lg:py-0">
-          {paymentMethods.map((method) => (
-            <li
+          {paymentMethods.map((method, index) => (
+            <ScrollReveal
+              as="li"
               key={method.name}
-              aria-label={method.name}
+              ariaLabel={method.name}
+              variant="scale"
+              delay={index * 0.06}
               className="motion-card relative z-10 flex size-[clamp(52px,5.72vw,80px)] items-center justify-center rounded-full bg-[#E8EBEE] shadow-[5px_5px_10px_rgba(136,150,163,0.4),-4px_-4px_10px_rgba(255,255,255,0.4),inset_5px_5px_5px_#FFFFFF,inset_-5px_-5px_10px_rgba(136,150,163,0.25)] lg:absolute lg:size-20"
               style={{
                 left: `${(method.x / 1400) * 100}%`,
@@ -162,7 +167,7 @@ export default function PaymentMethodsSection() {
                 unoptimized
                 className="h-auto max-h-[62.5%] w-auto max-w-[75%] object-contain"
               />
-            </li>
+            </ScrollReveal>
           ))}
         </ul>
 

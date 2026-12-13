@@ -17,57 +17,59 @@ import BlogSection from "@/components/BlogSection";
 import PaymentTrustSection from "@/components/PaymentTrustSection";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
+import ScrollProgress from "@/components/ScrollProgress";
 
 export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
       <main className="min-h-screen bg-[#231F20] text-[#F7F2F2]">
+        <ScrollProgress />
         <Navbar />
         <HeroSection />
-        <ScrollReveal>
+        <ScrollReveal variant="flipUp">
           <SmmServicesSection />
         </ScrollReveal>
         <HowToUseSmmPanelSection />
-        <ScrollReveal>
+        <ScrollReveal variant="left">
           <PaymentMethodsSection />
         </ScrollReveal>
-        <ScrollReveal>
+        <ScrollReveal variant="clip">
           <KeyFeaturesSection />
         </ScrollReveal>
-        <ScrollReveal>
+        <ScrollReveal variant="right">
           <StorySection />
         </ScrollReveal>
-        <ScrollReveal>
+        <ScrollReveal variant="scale">
           <AdvantagesSection />
         </ScrollReveal>
-        <ScrollReveal>
+        <ScrollReveal variant="clip">
           <MarketingSection />
         </ScrollReveal>
-        <ScrollReveal>
+        <ScrollReveal variant="scale">
           <AffiliateSection />
         </ScrollReveal>
-        <ScrollReveal>
+        <ScrollReveal variant="left">
           <WhyChooseSection />
         </ScrollReveal>
-        <ScrollReveal>
+        <ScrollReveal variant="rotate">
           <KeyFeaturesSection sectionId="key-features-repeat" />
         </ScrollReveal>
-        <ScrollReveal>
+        <ScrollReveal variant="scale">
           <ClientFeedbackSection />
         </ScrollReveal>
-        <ScrollReveal>
+        <ScrollReveal variant="right">
           <CountryProviderSection />
         </ScrollReveal>
-        <ScrollReveal>
+        <ScrollReveal variant="clip">
           <FAQSection />
         </ScrollReveal>
-        <ScrollReveal>
+        <ScrollReveal variant="flipUp">
           <BlogSection />
         </ScrollReveal>
-        <ScrollReveal>
+        <ScrollReveal variant="scale">
           <PaymentTrustSection />
         </ScrollReveal>
-        <ScrollReveal>
+        <ScrollReveal variant="right">
           <Footer />
         </ScrollReveal>
       </main>

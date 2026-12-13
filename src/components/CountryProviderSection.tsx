@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ScrollReveal from "@/components/ScrollReveal";
 
 const countries = [
   {
@@ -64,13 +65,18 @@ function CountryCard({
   country,
   mobile = false,
   className = "",
+  delay = 0,
 }: {
   country: (typeof countries)[number];
   mobile?: boolean;
   className?: string;
+  delay?: number;
 }) {
   return (
-    <article
+    <ScrollReveal
+      as="article"
+      variant={country.side === "left" ? "left" : "right"}
+      delay={delay}
       className={`motion-card flex flex-col justify-center gap-3 border border-[#8F542E]/70 bg-[#0B0908]/90 px-6 py-5 sm:px-8 ${
         mobile
           ? "min-h-[170px] w-full rounded-[4px]"
@@ -83,7 +89,7 @@ function CountryCard({
       <p className="font-sans text-xs font-medium leading-[150%] text-[#D2D2D2]">
         {country.description}
       </p>
-    </article>
+    </ScrollReveal>
   );
 }
 
@@ -128,10 +134,11 @@ export default function CountryProviderSection() {
         </header>
 
         <div className="relative mt-20 hidden h-[808px] w-full max-w-[1360px] xl:block">
-          {countries.map((country) => (
+          {countries.map((country, index) => (
             <CountryCard
               key={country.name}
               country={country}
+              delay={index * 0.08}
               className={`absolute z-0 ${
                 country.side === "left" ? "left-[45px]" : "right-[43px]"
               } ${country.position}`}
@@ -149,13 +156,13 @@ export default function CountryProviderSection() {
         </div>
 
         <div className="relative mt-12 flex w-full max-w-[600px] flex-col gap-5 border-l border-[#8F542E]/70 pl-7 xl:hidden">
-          {countries.map((country) => (
+          {countries.map((country, index) => (
             <div key={country.name} className="relative">
               <span
                 aria-hidden="true"
                 className="absolute -left-[35px] top-8 size-4 rounded-full bg-[#FF8A3D] ring-4 ring-black"
               />
-              <CountryCard country={country} mobile />
+              <CountryCard country={country} mobile delay={index * 0.08} />
             </div>
           ))}
         </div>
