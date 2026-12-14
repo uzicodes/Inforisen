@@ -21,7 +21,7 @@ const revealVariants = {
     visible: { opacity: 1, scale: 1 },
   },
   clip: {
-    hidden: { opacity: 0, clipPath: "inset(0 0 100% 0)" },
+    hidden: { opacity: 0, clipPath: "inset(0 0 99.9% 0)" },
     visible: { opacity: 1, clipPath: "inset(0 0 0% 0)" },
   },
   flipUp: {
@@ -71,7 +71,7 @@ export default function ScrollReveal({
     <Element
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: variant === "clip" ? 0 : 0.2 }}
       variants={selectedVariant}
       transition={{
         duration,
